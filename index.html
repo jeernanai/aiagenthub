@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Agent Hub — ทีมพนักงาน AI อัจฉริยะทำงานแทนคุณ 24 ชม.</title>
+  <title>AI Agent Hub — ทีมพนักงาน AI อัจฉริยะ 13 คาแรกเตอร์ ทำงานแทนคุณ 24 ชม.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap');
     body { font-family: 'Prompt', sans-serif; }
-    .glass { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(14px); }
+    .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(14px); }
 
-    /* แอนิเมชันเคลื่อนไหวเฉพาะตัวของแต่ละคาแรกเตอร์ */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-7px); }
@@ -24,9 +23,13 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
     @keyframes pulseGlow {
       0%, 100% { opacity: 0.45; transform: scale(0.96); }
-      50% { opacity: 0.9; transform: scale(1.05); }
+      50% { opacity: 0.95; transform: scale(1.06); }
     }
     @keyframes barBounce1 {
       0%, 100% { transform: scaleY(0.45); }
@@ -38,18 +41,19 @@
     }
     @keyframes waveBeat {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.14); }
+      50% { transform: scale(1.15); }
     }
 
     .anim-float { animation: floatSlow 3.4s ease-in-out infinite; }
     .anim-rocket { animation: rocketBob 2.4s ease-in-out infinite; transform-origin: center; }
     .anim-spin-slow { animation: spinSlow 14s linear infinite; transform-origin: 65px 65px; }
+    .anim-spin-rev { animation: spinReverse 10s linear infinite; transform-origin: 65px 65px; }
     .anim-glow { animation: pulseGlow 2.8s ease-in-out infinite; transform-origin: center; }
     .anim-bar-1 { animation: barBounce1 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
     .anim-bar-2 { animation: barBounce2 1.9s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
     .anim-beat { animation: waveBeat 2.1s ease-in-out infinite; transform-origin: center; }
 
-    .agent-card:hover .anim-float { transform: translateY(-8px) scale(1.03); transition: transform 0.25s ease; }
+    .agent-card:hover .anim-float { transform: translateY(-8px) scale(1.04); transition: transform 0.25s ease; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-amber-400 selection:text-slate-950">
@@ -63,12 +67,12 @@
         <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-emerald-400 to-cyan-400 flex items-center justify-center text-slate-950 font-extrabold text-base shadow-lg">AI</span>
         <div>
           <div class="font-extrabold text-white text-base leading-tight">AI Agent Hub</div>
-          <div class="text-[10px] text-cyan-400 font-medium">Autonomous AI Workforce • 24/7</div>
+          <div class="text-[10px] text-cyan-400 font-medium">13 Specialized AI Workforce • 24/7</div>
         </div>
       </a>
 
       <div class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
-        <a href="#team" class="hover:text-amber-400 transition">ทีมเอไอทั้ง 10 ตัว</a>
+        <a href="#team" class="hover:text-amber-400 transition">ทีมเอไอทั้ง 13 ตัว</a>
         <a href="#workspace" class="hover:text-amber-400 transition">ห้องสั่งงาน AI</a>
         <a href="#pricing" class="hover:text-amber-400 transition">แพ็กเกจราคา</a>
         <a href="#partner" class="hover:text-amber-400 transition">พาร์ทเนอร์รับ 10%</a>
@@ -79,10 +83,10 @@
           แพ็กเกจ: <strong class="text-white">ทดลองฟรี</strong>
         </span>
         <span class="bg-amber-400/10 border border-amber-400/30 px-3 py-1.5 rounded-full text-amber-300">
-          Genius: <strong id="badgeGenius">2/2</strong>
+          Genius: <strong id="badgeGenius">2</strong>
         </span>
         <span class="bg-emerald-400/10 border border-emerald-400/30 px-3 py-1.5 rounded-full text-emerald-300">
-          ทีมงาน: <strong id="badgeTeam">10/10</strong>
+          ทีมงาน: <strong id="badgeTeam">10</strong>
         </span>
         <a href="admin.html" class="bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg">
           Admin
@@ -98,27 +102,26 @@
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-500/15 via-amber-500/10 to-slate-950 pointer-events-none"></div>
     <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 text-center relative z-10 space-y-6">
       <div class="inline-flex items-center gap-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-xs font-medium px-4 py-1.5 rounded-full">
-        <span>⚡ 10 Specialized AI Personas • กลยุทธ์ • เริ่มต้นธุรกิจ • บัญชี • การตลาด • ส่งออก • คริปโต • กฎหมาย</span>
+        <span>⚡ 13 คาแรกเตอร์หลัก + Mr. Omni สวมบทบาทได้ทุกอาชีพในโลก • เริ่มต้นเพียง $20/เดือน</span>
       </div>
 
       <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-        ยกระดับธุรกิจด้วย <br class="hidden md:block" />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-cyan-300 to-emerald-300">“ทีมเอไออัจฉริยะ 10 คาแรกเตอร์”</span> ที่ทำงานแทนคุณ 24 ชม.
+        จ้างทีมเอไออัจฉริยะ <br class="hidden md:block" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-cyan-300 to-emerald-300">“13 คาแรกเตอร์ + ทุกอาชีพในโลก”</span> ทำงานแทนคุณ 24 ชม.
       </h1>
 
       <p class="max-w-2xl mx-auto text-sm md:text-base text-slate-300 leading-relaxed">
-        นำโดยหัวหน้าใหญ่ <strong class="text-amber-300">Mr. Genius</strong> พร้อมทีมเฉพาะทางที่ออกแบบคาแรกเตอร์และทักษะแยกขาดจากกัน:
-        <strong class="text-white">Mr. Start</strong> (ปั้นธุรกิจจากศูนย์), <strong class="text-white">Mr. Ka</strong> (บัญชี & ตัวเลข),
-        <strong class="text-white">Mr. Jojo</strong> (คอนเทนต์ & ปิดการขาย), <strong class="text-white">Mr. Fly</strong> (เดินทาง & ส่งออก),
-        <strong class="text-white">Mr. San</strong> (USDT & พาร์ทเนอร์), <strong class="text-white">Mr. Toeng</strong> (กฎหมาย & สัญญา) และอีกครบทีม
+        นำทีมโดย <strong class="text-amber-300">Mr. Genius</strong> พร้อมผู้เชี่ยวชาญเฉพาะทางครบทุกด้าน
+        ทั้ง <strong class="text-white">Mr. Omni</strong> (สวมบทบาททุกอาชีพ), <strong class="text-white">Mr. Lord</strong> (ดีลใหญ่ & เครือข่าย),
+        <strong class="text-white">Mr. Lew</strong> (เจรจาซัพพลายเออร์ & ค้าข้ามแดน), <strong class="text-white">Mr. Start</strong>, <strong class="text-white">Mr. Ka</strong>, <strong class="text-white">Mr. Jojo</strong>, <strong class="text-white">Mr. Fly</strong>, <strong class="text-white">Mr. San</strong> และ <strong class="text-white">Mr. Toeng</strong>
       </p>
 
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <a href="#team" class="bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-105 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm shadow-lg shadow-amber-400/20 transition">
-          ✨ สำรวจคาแรกเตอร์เอไอทั้ง 10 ตัว
+          ✨ ดูคาแรกเตอร์ทั้ง 13 ตัว
         </a>
         <a href="#workspace" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm shadow-lg shadow-emerald-500/20 transition">
-          ⚡ ทดลองสั่งงานทันที
+          ⚡ เรียกใช้อาชีพไหนก็ได้ทันที
         </a>
         <a href="#pricing" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">
           💳 ดูแพ็กเกจ ($20 / $50 / $150)
@@ -128,29 +131,29 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 1: แนะนำตัวละครเอไอทั้ง 10 ตัว (หน้าตาและท่าทางไม่ซ้ำกันเลย)   -->
+  <!-- SECTION 1: แนะนำตัวละครเอไอทั้ง 13 ตัว                                -->
   <!-- ===================================================================== -->
   <section id="team" class="max-w-7xl mx-auto px-4 py-16 space-y-8">
     <div class="text-center max-w-3xl mx-auto space-y-3">
-      <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Animated AI Roster • 10 Distinct Characters</span>
-      <h2 class="text-2xl md:text-4xl font-extrabold text-white">ทีมเอไอทั้ง 10 ตัว — แต่ละตัวมีคาแรกเตอร์และท่วงท่าเฉพาะตัว</h2>
+      <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">13 Distinct Animated AI Characters</span>
+      <h2 class="text-2xl md:text-4xl font-extrabold text-white">ทีมเอไอทั้ง 13 ตัว — คาแรกเตอร์เฉพาะตัวพร้อมสวมบทบาททุกอาชีพ</h2>
       <p class="text-xs md:text-sm text-slate-400">
-        ไม่มีตัวไหนหน้าตาซ้ำกัน แต่ละตัวถูกออกแบบให้สะท้อนสายงานจริง กด <strong class="text-amber-300">“ดูตัวอย่างงาน”</strong> เพื่อดูผลงานจริง หรือ <strong class="text-emerald-300">“เรียกใช้งาน”</strong> เพื่อสั่งงานทันที
+        กด <strong class="text-amber-300">“ดูตัวอย่างงาน”</strong> เพื่อดูผลงานจริง หรือ <strong class="text-emerald-300">“เรียกใช้งาน”</strong> เพื่อสั่งงานได้ทันที
       </p>
     </div>
 
-    <div id="agentShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5"></div>
+    <div id="agentShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 2: ห้องสั่งงานเอไอ (WORKSPACE)                                  -->
+  <!-- SECTION 2: ห้องสั่งงานเอไอ (WORKSPACE + ช่องเลือกอาชีพ MR. OMNI)       -->
   <!-- ===================================================================== -->
   <section id="workspace" class="max-w-6xl mx-auto px-4 py-12">
     <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 md:p-8 shadow-2xl space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
         <div>
           <h2 class="text-xl md:text-2xl font-extrabold text-white">⚡ ห้องสั่งงานทีมเอไอ (Interactive Command Center)</h2>
-          <p class="text-xs text-slate-400 mt-1">เลือกคาแรกเตอร์เอไอที่ต้องการ พิมพ์คำสั่ง หรือกดปุ่มใส่ตัวอย่างคำสั่งเพื่อทดสอบทันที</p>
+          <p class="text-xs text-slate-400 mt-1">เลือกคาแรกเตอร์เอไอ หรือเลือก Mr. Omni เพื่อพิมพ์เรียกใช้อาชีพใดก็ได้ในโลก</p>
         </div>
         <div class="flex items-center gap-2">
           <input id="apiKeyInput" type="password" placeholder="วาง Gemini API Key เพื่อรันสด..."
@@ -162,7 +165,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 space-y-2 max-h-[520px] overflow-y-auto pr-1" id="agentSelectorList"></div>
+        <div class="lg:col-span-5 space-y-2 max-h-[560px] overflow-y-auto pr-1" id="agentSelectorList"></div>
 
         <div class="lg:col-span-7 flex flex-col justify-between bg-slate-950/90 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div class="space-y-3">
@@ -175,8 +178,22 @@
               </button>
             </div>
 
+            <!-- กล่องระบุอาชีพพิเศษเมื่อเลือก Mr. Omni -->
+            <div id="omniProfessionBox" class="hidden bg-cyan-950/40 border border-cyan-500/40 rounded-xl p-3 space-y-2">
+              <div class="text-xs font-bold text-cyan-300">🌐 โหมด Mr. Omni — พิมพ์ระบุอาชีพที่ต้องการให้สวมบทบาท:</div>
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <button type="button" onclick="setOmniRole('สถาปนิกออกแบบบ้านและรีสอร์ต')" class="bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 px-2.5 py-1 rounded-lg">สถาปนิก</button>
+                <button type="button" onclick="setOmniRole('เชฟและผู้เชี่ยวชาญเปิดร้านอาหาร')" class="bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 px-2.5 py-1 rounded-lg">เชฟร้านอาหาร</button>
+                <button type="button" onclick="setOmniRole('วิศวกรเกษตรและผู้เชี่ยวชาญไม้ส่งออก')" class="bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 px-2.5 py-1 rounded-lg">วิศวกรเกษตร</button>
+                <button type="button" onclick="setOmniRole('นักออกแบบแบรนด์และบรรจุภัณฑ์')" class="bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 px-2.5 py-1 rounded-lg">นักออกแบบแบรนด์</button>
+                <button type="button" onclick="setOmniRole('ครูสอนภาษาและโค้ชฝึกพูด')" class="bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 px-2.5 py-1 rounded-lg">ครูสอนภาษา</button>
+              </div>
+              <input id="omniRoleInput" type="text" placeholder="พิมพ์อาชีพไหนก็ได้ในโลก เช่น นักจัดสวน, ช่างภาพ, โค้ชฟิตเนส, นายหน้าอสังหา..."
+                class="w-full bg-slate-900 border border-cyan-500/40 rounded-lg px-3 py-2 text-xs text-white focus:outline-none" />
+            </div>
+
             <textarea id="taskPrompt" rows="5"
-              placeholder="พิมพ์รายละเอียดงานที่ต้องการให้เอไอตัวนี้ช่วยทำ..."
+              placeholder="พิมพ์รายละเอียดงานหรือสิ่งที่ต้องการให้เอไอตัวนี้ช่วยจัดทำ..."
               class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
 
             <button id="runBtn" onclick="runAgentTask()"
@@ -191,7 +208,7 @@
               <button onclick="copyResult()" class="text-amber-300 hover:underline">คัดลอกผลลัพธ์</button>
             </div>
             <div id="resultBox" class="bg-slate-900 border border-slate-800 rounded-xl p-4 text-xs md:text-sm text-slate-200 min-h-[160px] max-h-[300px] overflow-y-auto whitespace-pre-wrap leading-relaxed">
-              พร้อมรับคำสั่งครับ เลือกคาแรกเตอร์เอไอด้านซ้าย แล้วกด "✨ ใส่ตัวอย่างคำสั่งของตัวนี้" เพื่อดูตัวอย่างงานได้เลยครับ
+              พร้อมรับคำสั่งครับ เลือกคาแรกเตอร์เอไอด้านซ้าย (หรือเลือก Mr. Omni เพื่อเรียกใช้อาชีพไหนก็ได้ในโลก) แล้วกด "✨ ใส่ตัวอย่างคำสั่งของตัวนี้" ได้เลยครับ
             </div>
           </div>
         </div>
@@ -205,7 +222,7 @@
   <section id="pricing" class="max-w-6xl mx-auto px-4 py-16 space-y-10">
     <div class="text-center max-w-2xl mx-auto space-y-2">
       <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Subscription Plans</span>
-      <h2 class="text-2xl md:text-4xl font-extrabold text-white">เลือกแพ็กเกจใช้งานทีมเอไอทั้ง 10 ตัว</h2>
+      <h2 class="text-2xl md:text-4xl font-extrabold text-white">เลือกแพ็กเกจใช้งานทีมเอไอทั้ง 13 ตัว</h2>
       <p class="text-xs md:text-sm text-slate-400">รองรับการชำระเงินผ่าน USDT (0% ค่าธรรมเนียม) และโอนผ่านธนาคาร</p>
     </div>
 
@@ -214,11 +231,11 @@
         <div class="space-y-3">
           <div class="text-xs font-bold text-slate-400 uppercase">Starter Pack</div>
           <div class="text-4xl font-extrabold text-white">$20 <span class="text-sm font-normal text-slate-400">/ เดือน</span></div>
-          <p class="text-xs text-slate-400">เหมาะสำหรับผู้เริ่มต้นปั้นธุรกิจกับ Mr. Start และจัดการงานทั่วไป</p>
+          <p class="text-xs text-slate-400">เหมาะสำหรับผู้เริ่มต้นปั้นธุรกิจกับ Mr. Start และเรียกใช้อาชีพต่างๆ</p>
           <ul class="space-y-2 text-xs text-slate-300 pt-3 border-t border-slate-800">
             <li>✅ โควตาทีมผู้เชี่ยวชาญ <strong>300 งาน/เดือน</strong></li>
             <li>✅ โควตาหัวหน้าใหญ่ Mr. Genius <strong>10 ครั้ง/เดือน</strong></li>
-            <li>✅ ใช้งานครบทั้ง 10 คาแรกเตอร์</li>
+            <li>✅ ใช้งานครบทั้ง 13 คาแรกเตอร์ + Mr. Omni</li>
             <li>✅ รับลิงก์พาร์ทเนอร์ค่าคอม 10%</li>
           </ul>
         </div>
@@ -234,12 +251,12 @@
         <div class="space-y-3">
           <div class="text-xs font-bold text-amber-400 uppercase">Pro Business</div>
           <div class="text-4xl font-extrabold text-white">$50 <span class="text-sm font-normal text-slate-400">/ เดือน</span></div>
-          <p class="text-xs text-slate-300">สำหรับเจ้าของธุรกิจ การตลาด การส่งออก และทีมงานที่ใช้งานทุกวัน</p>
+          <p class="text-xs text-slate-300">สำหรับเจ้าของธุรกิจ การส่งออก ดีลการค้า และทีมงานที่ใช้งานทุกวัน</p>
           <ul class="space-y-2 text-xs text-slate-200 pt-3 border-t border-slate-800">
             <li>✅ โควตาทีมผู้เชี่ยวชาญ <strong>1,000 งาน/เดือน</strong></li>
             <li>✅ โควตาหัวหน้าใหญ่ Mr. Genius <strong>40 ครั้ง/เดือน</strong></li>
-            <li>✅ ใช้งานครบทั้ง 10 คาแรกเตอร์เต็มรูปแบบ</li>
-            <li>✅ Mr. San & Mr. Toeng ดูแลระบบการเงินและสัญญา</li>
+            <li>✅ ใช้งานครบทั้ง 13 คาแรกเตอร์เต็มรูปแบบ</li>
+            <li>✅ Mr. Lord & Mr. Lew ช่วยปิดดีลและเจรจาซัพพลายเออร์</li>
           </ul>
         </div>
         <button onclick="openPayModal(50, 'Pro Business ($50)')" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 rounded-xl text-xs shadow-lg transition">
@@ -255,7 +272,7 @@
           <ul class="space-y-2 text-xs text-slate-300 pt-3 border-t border-slate-800">
             <li>✅ โควตาทีมผู้เชี่ยวชาญ <strong>4,000 งาน/เดือน</strong></li>
             <li>✅ โควตาหัวหน้าใหญ่ Mr. Genius <strong>150 ครั้ง/เดือน</strong></li>
-            <li>✅ ใช้งานครบทั้ง 10 คาแรกเตอร์แบบจัดเต็ม</li>
+            <li>✅ ใช้งานครบทั้ง 13 คาแรกเตอร์แบบจัดเต็ม</li>
             <li>✅ สิทธิ์พาร์ทเนอร์ VIP รับค่าคอม 10% ทุกยอด</li>
           </ul>
         </div>
@@ -359,7 +376,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: คาแรกเตอร์เอไอ 10 แบบที่แตกต่างกัน + เคลื่อนไหวได้         -->
+  <!-- JAVASCRIPT: คาแรกเตอร์เอไอ 13 แบบ (รวม MR. OMNI, MR. LORD, MR. LEW)    -->
   <!-- ===================================================================== -->
   <script>
     const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
@@ -368,140 +385,168 @@
       ? null
       : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // ฟังก์ชันวาดตัวละครเอไอ 10 แบบที่ "หน้าตา ทรงหัว พร็อพ และแอนิเมชันแตกต่างกันโดยสิ้นเชิง"
     function getUniqueCharacterSVG(id) {
       switch (id) {
-        // 1. Mr. Genius: ประธานบริหาร AI หัวเรืองแสง แว่นทอง วงแหวนกลยุทธ์หมุนรอบตัว
         case "genius":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
               <circle cx="65" cy="65" r="54" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6 5" class="anim-spin-slow" opacity="0.75" />
               <circle cx="65" cy="65" r="42" fill="#f59e0b" class="anim-glow" opacity="0.18" />
               <g class="anim-float">
-                <!-- มงกุฎ/สัญญาณผู้บริหาร -->
                 <polygon points="47,30 55,16 65,26 75,16 83,30" fill="#fbbf24" stroke="#fef08a" stroke-width="1" />
-                <!-- หัวทรงเรขาคณิตอัจฉริยะ -->
                 <rect x="36" y="32" width="58" height="54" rx="22" fill="#1e293b" stroke="#fbbf24" stroke-width="2.5" />
-                <!-- แว่นกรอบทอง -->
                 <rect x="42" y="48" width="20" height="13" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2" />
                 <rect x="68" y="48" width="20" height="13" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="2" />
                 <line x1="62" y1="54" x2="68" y2="54" stroke="#fbbf24" stroke-width="2" />
                 <circle cx="52" cy="54.5" r="3" fill="#38bdf8" />
                 <circle cx="78" cy="54.5" r="3" fill="#38bdf8" />
-                <!-- ปากยิ้มมั่นใจ -->
                 <path d="M55 72 Q65 78 75 72" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <!-- สูทผู้บริหาร -->
                 <path d="M40 86 L65 106 L90 86 Z" fill="#0f172a" stroke="#fbbf24" stroke-width="2" />
                 <polygon points="65,91 61,99 65,105 69,99" fill="#f59e0b" />
               </g>
             </svg>
           `;
 
-        // 2. Mr. Start: ผู้เชี่ยวชาญปั้นธุรกิจจากศูนย์ หมวกนักบุกเบิก + จรวดพุ่งขึ้นลงข้างตัว
+        // Mr. Omni: ตัวแทนสวมบทบาททุกอาชีพในโลก (วงแหวนโลกหมุน 2 ชั้น + แสงเปลี่ยนมิติ)
+        case "omni":
+          return `
+            <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
+              <ellipse cx="65" cy="65" rx="54" ry="20" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="5 4" class="anim-spin-slow" />
+              <ellipse cx="65" cy="65" rx="20" ry="54" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="5 4" class="anim-spin-rev" />
+              <g class="anim-float">
+                <circle cx="65" cy="62" r="25" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+                <!-- กระบังหน้าโฮโลแกรมเปลี่ยนอาชีพ -->
+                <rect x="44" y="51" width="42" height="14" rx="7" fill="#06b6d4" opacity="0.9" />
+                <circle cx="55" cy="58" r="2.8" fill="#ffffff" />
+                <circle cx="75" cy="58" r="2.8" fill="#ffffff" />
+                <path d="M56 73 Q65 79 74 73" stroke="#67e8f9" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <!-- แกนพลังงานด้านบน -->
+                <polygon points="65,20 71,32 59,32" fill="#c084fc" />
+              </g>
+            </svg>
+          `;
+
+        // Mr. Lord: สายบริหารเครือข่ายและดีลใหญ่ (หมวกทรงสูง/สูทหรู + ออร่าสีทองแดง)
+        case "lord":
+          return `
+            <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
+              <circle cx="65" cy="65" r="46" fill="#f43f5e" class="anim-glow" opacity="0.16" />
+              <g class="anim-float">
+                <!-- หมวกทรงสูงสุภาพบุรุษนักดีล -->
+                <rect x="46" y="18" width="38" height="22" rx="4" fill="#1e1b4b" stroke="#fb7185" stroke-width="2" />
+                <rect x="36" y="38" width="58" height="5" rx="2.5" fill="#fb7185" />
+                <!-- ใบหน้า -->
+                <rect x="41" y="43" width="48" height="44" rx="18" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.5" />
+                <!-- แว่นตาข้างเดียว (Monocle) สไตล์ Lord -->
+                <circle cx="55" cy="59" r="3.5" fill="#4c0519" />
+                <circle cx="75" cy="59" r="7.5" fill="none" stroke="#e11d48" stroke-width="2" />
+                <circle cx="75" cy="59" r="3.2" fill="#4c0519" />
+                <line x1="82.5" y1="62" x2="86" y2="75" stroke="#fb7185" stroke-width="1.5" />
+                <path d="M56 74 Q65 79 74 74" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <!-- หูกระต่ายแดง -->
+                <polygon points="65,92 54,87 54,97" fill="#e11d48" />
+                <polygon points="65,92 76,87 76,97" fill="#e11d48" />
+              </g>
+            </svg>
+          `;
+
+        // Mr. Lew: สายเจรจาซัพพลายเออร์และการค้าข้ามแดน (หมวก/ตราสัญลักษณ์หยกและเข็มทิศการค้า)
+        case "lew":
+          return `
+            <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
+              <circle cx="104" cy="32" r="11" fill="none" stroke="#10b981" stroke-width="2" class="anim-beat" />
+              <circle cx="104" cy="32" r="4" fill="#34d399" />
+              <g class="anim-float">
+                <!-- หมวกทรงนักเจรจาการค้า -->
+                <path d="M38 42 Q65 24 92 42 Z" fill="#065f46" stroke="#34d399" stroke-width="2" />
+                <circle cx="65" cy="31" r="4.5" fill="#fbbf24" />
+                <!-- ใบหน้า -->
+                <circle cx="65" cy="64" r="23" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+                <path d="M51 59 Q56 55 61 59" stroke="#064e3b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M69 59 Q74 55 79 59" stroke="#064e3b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M56 72 Q65 79 74 72" stroke="#047857" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <!-- ปกเสื้อคอจีน/สูทเจรจา -->
+                <path d="M43 87 L65 103 L87 87 L83 105 L47 105 Z" fill="#065f46" stroke="#34d399" stroke-width="1.5" />
+              </g>
+            </svg>
+          `;
+
         case "start":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
-              <!-- จรวดสตาร์ตเคลื่อนไหวด้านขวา -->
               <g class="anim-rocket">
                 <path d="M102 22 L110 38 L94 38 Z" fill="#34d399" />
                 <rect x="97" y="38" width="10" height="14" rx="2" fill="#f8fafc" />
                 <polygon points="99,52 102,60 105,52" fill="#fb923c" />
               </g>
               <g class="anim-float">
-                <!-- หมวกแก๊ปนักบุกเบิก -->
                 <path d="M38 44 Q65 20 92 44 Z" fill="#10b981" />
                 <rect x="34" y="42" width="64" height="5" rx="2.5" fill="#6ee7b7" />
-                <!-- หัวกลมสดใส -->
                 <circle cx="65" cy="64" r="24" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5" />
-                <!-- ตากลมโตมองไปข้างหน้า -->
                 <circle cx="56" cy="62" r="4" fill="#064e3b" />
                 <circle cx="75" cy="62" r="4" fill="#064e3b" />
                 <circle cx="57.2" cy="60.5" r="1.5" fill="#ffffff" />
                 <circle cx="76.2" cy="60.5" r="1.5" fill="#ffffff" />
-                <!-- แก้มแดง + รอยยิ้มกว้าง -->
-                <circle cx="48" cy="69" r="3.5" fill="#fda4af" opacity="0.7" />
-                <circle cx="82" cy="69" r="3.5" fill="#fda4af" opacity="0.7" />
                 <path d="M56 73 Q65 81 74 73" stroke="#059669" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <!-- เสื้อยืดสตาร์ต -->
                 <path d="M42 88 Q65 104 88 88 L84 104 L46 104 Z" fill="#10b981" />
               </g>
             </svg>
           `;
 
-        // 3. Mr. Ka: นักบัญชี & ตัวเลข แว่นคำนวณ + เครื่องหมาย % และตัวเลขลอย
         case "ka":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
               <text x="16" y="34" fill="#22d3ee" font-size="14" font-weight="bold" class="anim-beat">%</text>
               <text x="102" y="88" fill="#67e8f9" font-size="13" font-weight="bold" class="anim-float">+</text>
               <g class="anim-float">
-                <!-- ที่คาดผม/ไฟคำนวณ -->
                 <circle cx="65" cy="24" r="5" fill="#22d3ee" />
                 <line x1="65" y1="29" x2="65" y2="38" stroke="#22d3ee" stroke-width="2.5" />
-                <!-- ใบหน้าทรงสี่เหลี่ยมมนเป๊ะ -->
                 <rect x="40" y="38" width="50" height="48" rx="16" fill="#083344" stroke="#22d3ee" stroke-width="2.5" />
-                <!-- แว่นกรอบหนา -->
                 <rect x="45" y="51" width="17" height="14" rx="3" fill="#ecfeff" />
                 <rect x="68" y="51" width="17" height="14" rx="3" fill="#ecfeff" />
                 <line x1="62" y1="58" x2="68" y2="58" stroke="#22d3ee" stroke-width="2.5" />
                 <text x="53.5" y="62" text-anchor="middle" font-size="10" font-weight="bold" fill="#0e7490">1</text>
                 <text x="76.5" y="62" text-anchor="middle" font-size="10" font-weight="bold" fill="#0e7490">0</text>
-                <!-- ปากเรียบนิ่งเป๊ะ -->
                 <line x1="56" y1="75" x2="74" y2="75" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round" />
-                <!-- แผงปุ่มกดด้านล่าง -->
                 <rect x="46" y="90" width="38" height="14" rx="4" fill="#164e63" stroke="#22d3ee" stroke-width="1.5" />
               </g>
             </svg>
           `;
 
-        // 4. Mr. Jojo: การตลาด & ปิดการขาย หูฟังครีเอเตอร์ + คลื่นเสียงกระหึ่ม
         case "jojo":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
               <circle cx="65" cy="62" r="44" fill="none" stroke="#f472b6" stroke-width="1.5" class="anim-glow" />
               <g class="anim-float">
-                <!-- เฮดเซ็ตครีเอเตอร์ -->
                 <path d="M36 62 A29 29 0 0 1 94 62" fill="none" stroke="#ec4899" stroke-width="4" />
                 <rect x="30" y="54" width="10" height="20" rx="5" fill="#f472b6" />
                 <rect x="90" y="54" width="10" height="20" rx="5" fill="#f472b6" />
-                <!-- ใบหน้า -->
                 <circle cx="65" cy="63" r="23" fill="#fdf2f8" stroke="#ec4899" stroke-width="2.5" />
-                <!-- ตากระพริบขี้เล่น -->
                 <circle cx="56" cy="60" r="3.5" fill="#831843" />
                 <path d="M71 60 Q75 56 79 60" stroke="#831843" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <!-- ยิ้มกว้างสายขาย -->
                 <path d="M54 70 Q65 82 76 70 Z" fill="#ec4899" />
-                <!-- ไมโครโฟน -->
-                <path d="M92 72 Q82 82 72 78" stroke="#fbcfe8" stroke-width="2.5" fill="none" />
-                <circle cx="71" cy="78" r="4" fill="#f472b6" />
               </g>
             </svg>
           `;
 
-        // 5. Mr. Fly: การเดินทาง & โลจิสติกส์ส่งออก หมวกกัปตัน + ปีก/เส้นทางบิน
         case "fly":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
               <g class="anim-float">
-                <!-- ปีกซ้าย-ขวา -->
                 <path d="M16 64 L38 56 L38 72 Z" fill="#38bdf8" />
                 <path d="M114 64 L92 56 L92 72 Z" fill="#38bdf8" />
-                <!-- หมวกกัปตัน -->
                 <path d="M40 42 L90 42 L84 28 L46 28 Z" fill="#0284c7" />
                 <rect x="35" y="41" width="60" height="5" rx="2" fill="#e0f2fe" />
                 <circle cx="65" cy="35" r="4" fill="#fbbf24" />
-                <!-- หัว -->
                 <circle cx="65" cy="64" r="22" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="2.5" />
                 <circle cx="56" cy="62" r="3.5" fill="#0c4a6e" />
                 <circle cx="74" cy="62" r="3.5" fill="#0c4a6e" />
                 <path d="M57 72 Q65 78 73 72" stroke="#0284c7" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <!-- แถบทางวิ่งด้านล่าง -->
                 <line x1="34" y1="98" x2="96" y2="98" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 6" />
               </g>
             </svg>
           `;
 
-        // 6. Mr. San: ระบบชำระเงิน USDT & พาร์ทเนอร์ แว่นกันแดดทอง + เหรียญ USDT หมุน
         case "san":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
@@ -511,45 +556,32 @@
               </g>
               <g class="anim-float">
                 <circle cx="65" cy="64" r="24" fill="#fefce8" stroke="#eab308" stroke-width="2.5" />
-                <!-- แว่นกันแดดสุดคูล -->
                 <rect x="44" y="53" width="18" height="12" rx="3" fill="#0f172a" />
                 <rect x="68" y="53" width="18" height="12" rx="3" fill="#0f172a" />
                 <line x1="62" y1="58" x2="68" y2="58" stroke="#eab308" stroke-width="2.5" />
-                <line x1="46" y1="56" x2="52" y2="62" stroke="#facc15" stroke-width="1.5" />
-                <line x1="70" y1="56" x2="76" y2="62" stroke="#facc15" stroke-width="1.5" />
-                <!-- ยิ้มเจ้าสัว -->
                 <path d="M56 74 Q65 80 74 74" stroke="#ca8a04" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <!-- ไทด์ทอง -->
                 <polygon points="65,88 60,96 65,106 70,96" fill="#eab308" />
               </g>
             </svg>
           `;
 
-        // 7. Mr. Toeng: กฎหมาย สัญญา & ความปลอดภัย หมวกผู้ตรวจการ/โล่คุ้มครอง
         case "toeng":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
-              <!-- โล่คุ้มครองด้านข้าง -->
               <g class="anim-glow">
                 <path d="M104 52 L116 57 L116 69 Q116 78 104 83 Q92 78 92 69 L92 57 Z" fill="#6366f1" stroke="#c7d2fe" stroke-width="1.5" />
               </g>
               <g class="anim-float">
-                <!-- หมวกทรงผู้พิทักษ์ -->
                 <rect x="42" y="30" width="46" height="12" rx="4" fill="#4f46e5" />
                 <rect x="35" y="40" width="60" height="4" rx="2" fill="#a5b4fc" />
-                <!-- ใบหน้า -->
                 <rect x="42" y="44" width="46" height="42" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2.5" />
-                <!-- ตาจริงจังน่าเชื่อถือ -->
                 <circle cx="55" cy="60" r="3.5" fill="#1e1b4b" />
                 <circle cx="75" cy="60" r="3.5" fill="#1e1b4b" />
-                <line x1="50" y1="54" x2="60" y2="56" stroke="#4338ca" stroke-width="2" />
-                <line x1="80" y1="54" x2="70" y2="56" stroke="#4338ca" stroke-width="2" />
                 <path d="M57 73 Q65 77 73 73" stroke="#4338ca" stroke-width="2.5" fill="none" stroke-linecap="round" />
               </g>
             </svg>
           `;
 
-        // 8. Mr. Care: ดูแลลูกค้า 24 ชม. หูฟังคอลเซ็นเตอร์ + หัวใจอบอุ่น
         case "care":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
@@ -566,27 +598,22 @@
             </svg>
           `;
 
-        // 9. Mr. Stock: คลังสินค้า & จัดซื้อ หมวกเซฟตี้ส้ม + กล่องพัสดุ
         case "stock":
           return `
             <svg viewBox="0 0 130 130" class="w-24 h-24 mx-auto overflow-visible">
               <g class="anim-float">
-                <!-- หมวกเซฟตี้ -->
                 <path d="M40 44 Q65 22 90 44 Z" fill="#f97316" />
                 <line x1="65" y1="28" x2="65" y2="44" stroke="#fed7aa" stroke-width="2.5" />
-                <!-- ใบหน้า -->
                 <circle cx="65" cy="64" r="22" fill="#fff7ed" stroke="#f97316" stroke-width="2.5" />
                 <circle cx="56" cy="62" r="3.5" fill="#7c2d12" />
                 <circle cx="74" cy="62" r="3.5" fill="#7c2d12" />
                 <path d="M57 72 Q65 77 73 72" stroke="#ea580c" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <!-- กล่องสินค้าด้านล่าง -->
                 <rect x="47" y="88" width="36" height="16" rx="3" fill="#fb923c" stroke="#7c2d12" stroke-width="1.5" />
                 <line x1="65" y1="88" x2="65" y2="104" stroke="#7c2d12" stroke-width="1.5" />
               </g>
             </svg>
           `;
 
-        // 10. Mr. Data: วิเคราะห์ข้อมูล & คู่แข่ง แว่นส่องดาต้า + กราฟแท่งขยับได้
         case "data":
         default:
           return `
@@ -596,7 +623,6 @@
                 <circle cx="56" cy="54" r="3.5" fill="#4c1d95" />
                 <circle cx="74" cy="54" r="3.5" fill="#4c1d95" />
                 <path d="M57 65 Q65 70 73 65" stroke="#9333ea" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <!-- กราฟแท่งเคลื่อนไหวด้านล่าง -->
                 <rect x="42" y="82" width="10" height="22" rx="2" fill="#c084fc" class="anim-bar-1" />
                 <rect x="60" y="78" width="10" height="26" rx="2" fill="#a855f7" class="anim-bar-2" />
                 <rect x="78" y="84" width="10" height="20" rx="2" fill="#e879f9" class="anim-bar-1" />
@@ -619,7 +645,49 @@
         isGenius: true,
         shortBio: "วิเคราะห์ธุรกิจเชิงลึก วางกลยุทธ์ใหญ่ กำหนดงบ และสั่งกระจายงานให้ทีมงานครบทุกแผนก",
         samplePrompt: "วางแผนธุรกิจส่งออกต้นไม้ไปดูไบ งบเริ่มต้น 100,000 บาท พร้อมแบ่งงานให้ทีมเอไอทั้งบริษัท",
-        sampleOutput: "👑 แผนกลยุทธ์จาก Mr. Genius:\n1. คัดสายพันธุ์ทนร้อนและเป็นที่นิยมในตลาดตะวันออกกลาง\n2. ให้ Mr. Fly เช็กเอกสารส่งออกและโลจิสติกส์\n3. ให้ Mr. San ตั้งระบบรับเงิน USDT (0% Fee) และค่าคอมพาร์ทเนอร์ 10%\n4. ให้ Mr. Toeng ร่างสัญญาซื้อขายและเงื่อนไขมัดจำ"
+        sampleOutput: "👑 แผนกลยุทธ์จาก Mr. Genius:\n1. คัดสายพันธุ์ทนร้อนและเป็นที่นิยมในตลาดตะวันออกกลาง\n2. ให้ Mr. Lew เจรจาดีลซัพพลายเออร์สวนต้นไม้ราคาส่ง\n3. ให้ Mr. Fly เช็กเอกสารส่งออกและโลจิสติกส์\n4. ให้ Mr. San ตั้งระบบรับเงิน USDT (0% Fee) และค่าคอมพาร์ทเนอร์ 10%"
+      },
+      {
+        id: "omni",
+        name: "Mr. Omni",
+        thaiName: "มิสเตอร์ออมนิ",
+        role: "ตัวแทนสวมบทบาททุกอาชีพในโลก",
+        badge: "ทำได้ทุกอาชีพ",
+        badgeColor: "bg-cyan-400 text-slate-950",
+        accentBorder: "hover:border-cyan-400/70",
+        model: "gemini-2.5-flash-lite",
+        isGenius: false,
+        shortBio: "พิมพ์เรียกหาอาชีพไหนก็ได้ในโลก (สถาปนิก เชฟ วิศวกร ครู นักออกแบบ ฯลฯ) พร้อมบอกวิธีทำทีละขั้นตอน",
+        samplePrompt: "สวมบทบาทเป็นเชฟและที่ปรึกษาร้านอาหาร ช่วยวางเมนูและขั้นตอนเปิดร้านกาแฟขนาดเล็กงบ 50,000 บาท",
+        sampleOutput: "🌐 บทบาทเชฟและที่ปรึกษาร้านอาหาร (Mr. Omni):\n1. คัดเมนูซิกเนเจอร์ 8 เมนูที่ใช้วัตถุดิบร่วมกันได้เพื่อลดของเสีย\n2. วางผังเคาน์เตอร์บาร์ให้ชงเสร็จใน 90 วินาทีต่อแก้ว\n3. คำนวณต้นทุนวัตถุดิบไม่เกิน 28% ของราคาขาย"
+      },
+      {
+        id: "lord",
+        name: "Mr. Lord",
+        thaiName: "มิสเตอร์หลอด",
+        role: "บริหารเครือข่าย & ปิดดีลใหญ่",
+        badge: "ดีลใหญ่ & เครือข่าย",
+        badgeColor: "bg-rose-400 text-slate-950",
+        accentBorder: "hover:border-rose-400/70",
+        model: "gemini-2.5-flash-lite",
+        isGenius: false,
+        shortBio: "วางโครงสร้างดีล B2B ขยายเครือข่ายพาร์ทเนอร์ระดับ VIP และปิดการเจรจามูลค่าสูง",
+        samplePrompt: "วางโครงสร้างข้อเสนอดีลระดับ VIP เพื่อชวนตัวแทนรายใหญ่มาเป็นพาร์ทเนอร์กระจายสินค้า",
+        sampleOutput: "🎩 โครงสร้างดีลโดย Mr. Lord:\n1. แบ่งระดับพาร์ทเนอร์ Silver / Gold / VIP ตามยอดขายรายเดือน\n2. มอบโบนัสพิเศษเมื่อปิดยอดครบเป้า พร้อมสิทธิ์ดูแลพื้นที่เฉพาะ"
+      },
+      {
+        id: "lew",
+        name: "Mr. Lew",
+        thaiName: "มิสเตอร์หลิว",
+        role: "เจรจาซัพพลายเออร์ & การค้าข้ามแดน",
+        badge: "ซัพพลายเออร์ & ค้าส่ง",
+        badgeColor: "bg-emerald-400 text-slate-950",
+        accentBorder: "hover:border-emerald-400/70",
+        model: "gemini-2.5-flash-lite",
+        isGenius: false,
+        shortBio: "เชี่ยวชาญการเจรจาต่อรองต้นทุนกับโรงงาน/ซัพพลายเออร์ และเชื่อมโยงการค้าข้ามประเทศ",
+        samplePrompt: "เขียนสคริปต์เจรจาต่อรองกับซัพพลายเออร์เพื่อขอลดราคาส่ง 15% และขอเครดิตการชำระเงิน",
+        sampleOutput: "🤝 สคริปต์เจรจาโดย Mr. Lew:\n\"ทางเรามีแผนสั่งซื้อต่อเนื่องทุกเดือน หากทางโรงงานปรับเรตราคาส่งลง 15% สำหรับล็อตเริ่มต้น เราพร้อมวางมัดจำและเซ็นสัญญาระยะยาวทันทีครับ\""
       },
       {
         id: "start",
@@ -627,8 +695,8 @@
         thaiName: "มิสเตอร์สตาร์ต",
         role: "ปั้นธุรกิจจากศูนย์ (Zero-to-Business)",
         badge: "เริ่มจาก 0 ได้",
-        badgeColor: "bg-emerald-400 text-slate-950",
-        accentBorder: "hover:border-emerald-400/70",
+        badgeColor: "bg-teal-400 text-slate-950",
+        accentBorder: "hover:border-teal-400/70",
         model: "gemini-2.5-flash-lite",
         isGenius: false,
         shortBio: "เหมาะสำหรับมือใหม่หรือคนไม่มีทุน บอกทีละขั้นว่าเริ่มขายอะไร หาลูกค้ายังไง ตั้งราคาเท่าไหร่",
@@ -641,8 +709,8 @@
         thaiName: "มิสเตอร์ก้า",
         role: "บัญชี & แยกบิลตัวเลข",
         badge: "แม่นยำไว",
-        badgeColor: "bg-cyan-400 text-slate-950",
-        accentBorder: "hover:border-cyan-400/70",
+        badgeColor: "bg-sky-400 text-slate-950",
+        accentBorder: "hover:border-sky-400/70",
         model: "gemini-2.5-flash-lite",
         isGenius: false,
         shortBio: "สรุปรายรับ-รายจ่าย แยกหมวดหมู่ต้นทุน คำนวณกำไรสุทธิจากข้อมูลดิบให้เห็นภาพชัดทันที",
@@ -661,7 +729,7 @@
         isGenius: false,
         shortBio: "เขียนโพสต์ขายของ แคปชั่นเรียกคนดู สคริปต์คลิปสั้น และบทตอบแชตลูกค้าให้โอนง่าย",
         samplePrompt: "เขียนแคปชั่นขายแพ็กเกจ AI Agent Hub และวิธีตอบลูกค้าที่บอกว่าขอคิดดูก่อน",
-        sampleOutput: "📣 คอนเทนต์ & สคริปต์โดย Mr. Jojo:\n\"ทำงานคนเดียวเหนื่อยไหม? ให้ทีมเอไอ 10 ตัวช่วยแบ่งเบา 24 ชม. เริ่มต้นแค่ $20/เดือน\"\n\n💬 ตอบแชต: \"ได้เลยครับพี่ ลองกดดูตัวอย่างงานแต่ละตัวก่อนได้ครับ ถูกใจค่อยเริ่มแพ็กเกจที่ใช่เลยครับ\""
+        sampleOutput: "📣 คอนเทนต์ & สคริปต์โดย Mr. Jojo:\n\"ทำงานคนเดียวเหนื่อยไหม? ให้ทีมเอไอ 13 ตัวช่วยแบ่งเบา 24 ชม. เริ่มต้นแค่ $20/เดือน\"\n\n💬 ตอบแชต: \"ได้เลยครับ ลองกดดูตัวอย่างงานแต่ละตัวก่อนได้ครับ ถูกใจค่อยเริ่มแพ็กเกจที่ใช่เลยครับ\""
       },
       {
         id: "fly",
@@ -669,8 +737,8 @@
         thaiName: "มิสเตอร์ฟลาย",
         role: "การเดินทาง & โลจิสติกส์ส่งออก",
         badge: "ส่งออก & ทริป",
-        badgeColor: "bg-sky-400 text-slate-950",
-        accentBorder: "hover:border-sky-400/70",
+        badgeColor: "bg-blue-400 text-slate-950",
+        accentBorder: "hover:border-blue-400/70",
         model: "gemini-2.5-flash-lite",
         isGenius: false,
         shortBio: "วางแผนเส้นทางขนส่ง เช็กเอกสารส่งออก-นำเข้า และจัดทริปติดต่อธุรกิจอย่างเป็นระบบ",
@@ -711,13 +779,13 @@
         thaiName: "มิสเตอร์แคร์",
         role: "บริการลูกค้า & ตอบแชต 24 ชม.",
         badge: "ซัพพอร์ต 24 ชม.",
-        badgeColor: "bg-teal-400 text-slate-950",
-        accentBorder: "hover:border-teal-400/70",
+        badgeColor: "bg-emerald-300 text-slate-950",
+        accentBorder: "hover:border-emerald-300/70",
         model: "gemini-2.5-flash-lite",
         isGenius: false,
         shortBio: "ตอบคำถามลูกค้า แก้ปัญหาเฉพาะหน้า และดูแลความพึงพอใจหลังการขายอย่างสุภาพ",
         samplePrompt: "เขียนข้อความตอบลูกค้าที่สอบถามวิธีใช้งานระบบและขอคำแนะนำเริ่มต้น",
-        sampleOutput: "🎧 ข้อความโดย Mr. Care:\n\"ยินดีให้บริการครับ เพียงเลือกคาแรกเตอร์เอไอที่ต้องการ กดใส่ตัวอย่างคำสั่ง หรือพิมพ์งานที่อยากให้ช่วยได้เลยครับ หากติดขัดตรงไหนแจ้งได้ตลอดครับ\""
+        sampleOutput: "🎧 ข้อความโดย Mr. Care:\n\"ยินดีให้บริการครับ เพียงเลือกคาแรกเตอร์เอไอที่ต้องการ กดใส่ตัวอย่างคำสั่ง หรือพิมพ์งานที่อยากให้ช่วยได้เลยครับ\""
       },
       {
         id: "stock",
@@ -824,7 +892,18 @@
       selectedAgent = AGENTS.find(a => a.id === id) || AGENTS[0];
       document.getElementById("activeAgentHeader").textContent =
         `กำลังเชื่อมต่อ: ${selectedAgent.name} — ${selectedAgent.role}`;
+
+      const omniBox = document.getElementById("omniProfessionBox");
+      if (selectedAgent.id === "omni") {
+        omniBox.classList.remove("hidden");
+      } else {
+        omniBox.classList.add("hidden");
+      }
       renderAllAgents();
+    }
+
+    function setOmniRole(roleText) {
+      document.getElementById("omniRoleInput").value = roleText;
     }
 
     function selectAndJump(id) {
@@ -834,6 +913,9 @@
     }
 
     function fillSamplePrompt() {
+      if (selectedAgent.id === "omni") {
+        document.getElementById("omniRoleInput").value = "เชฟและที่ปรึกษาร้านอาหาร";
+      }
       document.getElementById("taskPrompt").value = selectedAgent.samplePrompt;
     }
 
@@ -880,10 +962,15 @@
       resultBox.textContent = `${selectedAgent.name} กำลังประมวลผลคำสั่ง...`;
 
       const apiKey = localStorage.getItem("gemini_api_key") || document.getElementById("apiKeyInput").value.trim();
+      const omniRole = document.getElementById("omniRoleInput").value.trim();
 
       try {
         if (apiKey) {
-          const sysPrompt = `คุณคือ ${selectedAgent.name} (${selectedAgent.role}) ในระบบ AI Agent Hub ตอบเป็นภาษาไทยอย่างมืออาชีพ ชัดเจน และนำไปใช้งานได้จริง`;
+          let sysPrompt = `คุณคือ ${selectedAgent.name} (${selectedAgent.role}) ในระบบ AI Agent Hub ตอบเป็นภาษาไทยอย่างมืออาชีพ ชัดเจน เป็นขั้นตอน และนำไปใช้งานได้จริง`;
+          if (selectedAgent.id === "omni" && omniRole) {
+            sysPrompt = `คุณคือ Mr. Omni ตัวแทนสวมบทบาททุกอาชีพในโลก ตอนนี้คุณกำลังสวมบทบาทเป็น "${omniRole}" จงให้วิธีการ ขั้นตอนปฏิบัติ และคำแนะนำเชิงลึกในฐานะผู้เชี่ยวชาญอาชีพนี้เป็นภาษาไทย`;
+          }
+
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${selectedAgent.model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -896,8 +983,11 @@
           resultBox.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่ได้รับข้อความตอบกลับ";
         } else {
           await new Promise(r => setTimeout(r, 650));
+          const rolePrefix = (selectedAgent.id === "omni" && omniRole)
+            ? `🌐 โหมดสวมบทบาทอาชีพ: ${omniRole}\n`
+            : "";
           resultBox.textContent =
-            `${selectedAgent.sampleOutput}\n\n-----------------------------------\nหมายเหตุ: โหมดแสดงตัวอย่างอัตโนมัติ (หากใส่ Gemini API Key ด้านบน ระบบจะประมวลผลคำสั่งเฉพาะของคุณสดๆ ทันที)`;
+            `${rolePrefix}${selectedAgent.sampleOutput}\n\n-----------------------------------\nหมายเหตุ: โหมดแสดงตัวอย่างอัตโนมัติ (หากใส่ Gemini API Key ด้านบน ระบบจะวิเคราะห์คำสั่งเฉพาะของคุณสดๆ ทันที)`;
         }
 
         if (selectedAgent.isGenius) quotas.genius -= 1;
