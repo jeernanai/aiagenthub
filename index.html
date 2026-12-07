@@ -1,477 +1,798 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Agent Hub — ศูนย์รวมพนักงาน AI อัตโนมัติ 24 ชม.</title>
+  <title>AI Agent Hub — ทีมพนักงานสลอธ AI อัจฉริยะทำงานแทนคุณ 24 ชม.</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Prompt', sans-serif; }
+    .sloth-card:hover { transform: translateY(-4px); }
+    .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-amber-400 selection:text-slate-950">
 
-  <!-- แถบเมนูด้านบน -->
-  <nav class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-50 backdrop-blur">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-bold text-lg tracking-wide text-white">AI Agent <span class="text-emerald-400">Hub</span></span>
+  <!-- ===================================================================== -->
+  <!-- NAVBAR                                                                -->
+  <!-- ===================================================================== -->
+  <nav class="sticky top-0 z-40 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-emerald-400 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg">🦥</span>
+        <div>
+          <div class="font-extrabold text-white text-base leading-tight">AI Agent Hub</div>
+          <div class="text-[10px] text-amber-400 font-medium">Sloth AI Workforce • 24/7</div>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#team" class="hover:text-amber-400 transition">รู้จักทีมสลอธ 10 ตัว</a>
+        <a href="#workspace" class="hover:text-amber-400 transition">ห้องสั่งงาน AI</a>
+        <a href="#pricing" class="hover:text-amber-400 transition">แพ็กเกจราคา</a>
+        <a href="#partner" class="hover:text-amber-400 transition">พาร์ทเนอร์รับ 10%</a>
       </div>
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <span id="planBadge" class="bg-slate-800 border border-slate-700 px-3 py-1 rounded-full text-slate-300">
-          แพ็กเกจ: ทดลองฟรี
+
+      <div class="flex items-center gap-2 text-xs">
+        <span id="badgePlan" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300">
+          แพ็กเกจ: <strong class="text-white">ทดลองฟรี</strong>
         </span>
-        <span id="geniusBadge" class="bg-amber-500/15 border border-amber-400/50 text-amber-300 px-3 py-1 rounded-full font-semibold">
-          Mr. Genius: 2 / 2 ครั้ง
+        <span class="bg-amber-400/10 border border-amber-400/30 px-3 py-1.5 rounded-full text-amber-300">
+          👑 Genius: <strong id="badgeGenius">2/2</strong>
         </span>
-        <span id="quotaBadge" class="bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 px-3 py-1 rounded-full font-semibold">
-          โควตาทีม: 5 / 5 งาน
+        <span class="bg-emerald-400/10 border border-emerald-400/30 px-3 py-1.5 rounded-full text-emerald-300">
+          🦥 ทีมงาน: <strong id="badgeTeam">10/10</strong>
         </span>
+        <a href="admin.html" class="bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg" title="สำหรับเจ้าของระบบ">
+          Admin
+        </a>
       </div>
     </div>
   </nav>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-10">
-
-    <!-- ส่วนหัวแนะนำแพลตฟอร์ม -->
-    <section class="text-center space-y-3 max-w-2xl mx-auto">
-      <div class="inline-block bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-xs px-3 py-1 rounded-full">
-        จ้างทีมลูกจ้าง AI ทำงานแทน 24 ชั่วโมง • หัวหน้าสูงสุด Mr. Genius + ทีมผู้เชี่ยวชาญ
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION (หน้าขาย & แนะนำจุดเด่นชัดเจน)                            -->
+  <!-- ===================================================================== -->
+  <header class="relative overflow-hidden border-b border-slate-800/80">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/15 via-slate-950 to-slate-950 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 text-center relative z-10 space-y-6">
+      <div class="inline-flex items-center gap-2 bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-medium px-4 py-1.5 rounded-full">
+        <span>🦥 จ้างทีมพนักงาน AI ครบทั้งบริษัท 10 แผนก • เริ่มต้นเพียง $20/เดือน</span>
       </div>
-      <h1 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">
-        บริหารทีมพนักงาน AI ของคุณในที่เดียว
+
+      <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        ไม่ต้องจ้างลูกจ้างเงินเดือนแพง <br class="hidden md:block" />
+        ให้ <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-emerald-300 to-cyan-300">“กองทัพสลอธ AI ทั้ง 10 ตัว”</span> ทำงานแทนคุณ
       </h1>
-      <p class="text-sm text-slate-400">
-        สั่งการหัวหน้าใหญ่ Mr. Genius สำหรับงานวิเคราะห์ระดับสูง และกระจายงานรูทีนให้ผู้เชี่ยวชาญประหยัดต้นทุน
+
+      <p class="max-w-2xl mx-auto text-sm md:text-base text-slate-300 leading-relaxed">
+        นำทีมโดยหัวหน้าใหญ่ <strong class="text-amber-300">Mr. Genius</strong> พร้อมผู้เชี่ยวชาญเฉพาะทางครบทุกสายงาน
+        ตั้งแต่ปั้นธุรกิจจากศูนย์ (<strong class="text-white">Mr. Start</strong>), แยกบิลบัญชี (<strong class="text-white">Mr. Ka</strong>),
+        ปิดการขาย (<strong class="text-white">Mr. Jojo</strong>), ส่งออก (<strong class="text-white">Mr. Fly</strong>),
+        ระบบเหรียญ USDT (<strong class="text-white">Mr. San</strong>) ไปจนถึงกฎหมายสัญญา (<strong class="text-white">Mr. Toeng</strong>)
       </p>
-    </section>
 
-    <!-- ส่วนเชื่อมต่อ API Key -->
-    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-center justify-between">
-      <div class="text-xs text-slate-400">
-        <span class="text-amber-400 font-semibold">โหมดทดสอบระบบ:</span> วาง Gemini API Key เพื่อเปิดใช้งานทีม AI ทันที (ข้อมูลเก็บเฉพาะในเบราว์เซอร์ของคุณ)
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a href="#team" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm shadow-lg shadow-amber-400/20 transition">
+          🦥 ดูหน้าตา & ความสามารถทีมสลอธทั้ง 10 ตัว
+        </a>
+        <a href="#workspace" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-xl text-sm shadow-lg shadow-emerald-500/20 transition">
+          ⚡ ทดลองสั่งงาน AI ฟรีทันที
+        </a>
+        <a href="#pricing" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">
+          💳 ดูแพ็กเกจ & สมัครสมาชิก
+        </a>
       </div>
-      <input id="apiKey" type="password" placeholder="วาง Gemini API Key (AIza...)"
-        class="w-full md:w-80 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
-    </section>
 
-    <!-- ส่วนโต๊ะทำงานสั่งการทีม AI -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- ซ้าย: เลือกตัวละครลูกจ้าง AI -->
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-        <h2 class="text-sm font-bold text-emerald-400 uppercase tracking-wider">1. เลือกพนักงาน AI</h2>
-        <div id="agentList" class="space-y-2 text-xs">
-          <button type="button" onclick="selectAgent('mr_genius', this)"
-            class="agent-btn w-full text-left p-3 rounded-xl border border-amber-400 bg-amber-500/10 transition">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-amber-300">Mr. Genius — หัวหน้าสูงสุด (เรือธง)</span>
-              <span class="text-[10px] bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-full">แพงสุด</span>
-            </div>
-            <div class="text-slate-300 mt-0.5">วางกลยุทธ์ซับซ้อน วิเคราะห์ลึก และสั่งการข้ามแผนก</div>
-          </button>
+      <!-- จุดขาย 4 ข้อ -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-8 max-w-4xl mx-auto text-left text-xs">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+          <div class="text-amber-400 font-bold text-sm">ประหยัดกว่า 95%</div>
+          <div class="text-slate-400 mt-1">ได้ครบ 10 ตำแหน่ง ไม่ต้องจ่ายประกันสังคม ไม่ลา ไม่สาย</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+          <div class="text-emerald-400 font-bold text-sm">มือใหม่เริ่มจาก 0 ได้</div>
+          <div class="text-slate-400 mt-1">มี Mr. Start จับมือสอนตั้งแต่ยังไม่มีทุนจนขายของชิ้นแรกได้</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+          <div class="text-cyan-400 font-bold text-sm">รองรับ USDT 0% Fee</div>
+          <div class="text-slate-400 mt-1">ชำระเงินได้ทั้ง USDT และโอนธนาคาร อนุมัติไวพร้อมใช้งาน</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+          <div class="text-rose-400 font-bold text-sm">รับค่าคอมพาร์ทเนอร์ 10%</div>
+          <div class="text-slate-400 mt-1">แนะนำเพื่อนใช้งาน รับส่วนแบ่งค่าแนะนำทุกยอดโอนทันที</div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-          <button type="button" onclick="selectAgent('mr_ka', this)"
-            class="agent-btn w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 transition">
-            <div class="font-bold text-white">Mr. Ka — ผู้เชี่ยวชาญแยกบิล & ตัวเลข</div>
-            <div class="text-slate-400 mt-0.5">จัดหมวดหมู่รายรับ-รายจ่าย สรุปตารางข้อมูลไว</div>
-          </button>
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: แนะนำตัวการ์ตูนสลอธทั้ง 10 ตัว (MEET THE 10 SLOTH AGENTS)     -->
+  <!-- ===================================================================== -->
+  <section id="team" class="max-w-7xl mx-auto px-4 py-16 space-y-8">
+    <div class="text-center max-w-3xl mx-auto space-y-3">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Meet Your AI Sloth Company</span>
+      <h2 class="text-2xl md:text-4xl font-extrabold text-white">รู้จักทีมพนักงานสลอธทั้ง 10 ตัวของเรา</h2>
+      <p class="text-xs md:text-sm text-slate-400">
+        แต่ละตัวถูกฝึกมาเฉพาะทางพร้อมคาแรกเตอร์สุดน่ารัก กดปุ่ม <strong class="text-amber-300">“ดูตัวอย่างผลงานจริง”</strong>
+        หรือกด <strong class="text-emerald-300">“เรียกใช้งานตัวนี้”</strong> เพื่อส่งงานให้ทำทันที
+      </p>
+    </div>
 
-          <button type="button" onclick="selectAgent('mr_jojo', this)"
-            class="agent-btn w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 transition">
-            <div class="font-bold text-white">Mr. Jojo — คอนเทนต์ & ปิดการขาย</div>
-            <div class="text-slate-400 mt-0.5">เขียนโพสต์ขายของ แคปชั่น และสคริปต์ตอบลูกค้า</div>
-          </button>
+    <!-- Grid แสดงการ์ดสลอธทั้ง 10 ตัว (สร้างด้วย JS + รูปการ์ตูน SVG น่ารักเฉพาะตัว) -->
+    <div id="slothShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5"></div>
+  </section>
 
-          <button type="button" onclick="selectAgent('mr_start', this)"
-            class="agent-btn w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 transition">
-            <div class="font-bold text-emerald-300">Mr. Start — โหมด Zero-to-Business</div>
-            <div class="text-slate-400 mt-0.5">ปั้นธุรกิจจากศูนย์สำหรับคนไม่มีทุนและมือใหม่</div>
-          </button>
-
-          <button type="button" onclick="selectAgent('mr_fly', this)"
-            class="agent-btn w-full text-left p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 transition">
-            <div class="font-bold text-white">Mr. Fly — การเดินทาง & ส่งออก/โลจิสติกส์</div>
-            <div class="text-slate-400 mt-0.5">วางแผนเส้นทาง เช็กเอกสารขนส่ง และจัดการทริป</div>
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: ห้องทำงานสั่งงานทีมสลอธ AI (INTERACTIVE WORKSPACE)          -->
+  <!-- ===================================================================== -->
+  <section id="workspace" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-8 shadow-2xl space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-extrabold text-white">🏢 ห้องสั่งงานทีมพนักงาน AI (Live Workspace)</h2>
+          <p class="text-xs text-slate-400 mt-1">เลือกพนักงานสลอธที่ต้องการ พิมพ์คำสั่ง หรือกดปุ่มใส่ตัวอย่างคำสั่งเพื่อทดสอบผลลัพธ์ทันที</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="apiKeyInput" type="password" placeholder="วาง Gemini API Key เพื่อรันสด..."
+            class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white w-56 md:w-64 focus:outline-none focus:border-amber-400" />
+          <button onclick="saveApiKey()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs">
+            บันทึก Key
           </button>
         </div>
       </div>
 
-      <!-- ขวา: ช่องสั่งงานและผลลัพธ์ -->
-      <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-        <div class="space-y-3">
-          <div class="flex justify-between items-center">
-            <h2 class="text-sm font-bold text-emerald-400 uppercase tracking-wider">2. ป้อนคำสั่งงาน</h2>
-            <button type="button" onclick="fillSample()" class="text-xs text-slate-400 hover:text-emerald-300 underline">
-              ใส่ตัวอย่างคำสั่ง
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- รายชื่อพนักงาน 10 ตัวให้กดเลือก -->
+        <div class="lg:col-span-5 space-y-2 max-h-[520px] overflow-y-auto pr-1" id="agentSelectorList"></div>
+
+        <!-- กล่องป้อนคำสั่ง + ผลลัพธ์ -->
+        <div class="lg:col-span-7 flex flex-col justify-between bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="activeAgentHeader" class="text-sm font-bold text-amber-300">
+                กำลังคุยกับ: 👑 Mr. Genius — ประธานบริหาร & วางกลยุทธ์
+              </div>
+              <button onclick="fillSamplePrompt()" class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-300 px-3 py-1 rounded-lg">
+                ✨ ใส่ตัวอย่างคำสั่งของตัวนี้
+              </button>
+            </div>
+
+            <textarea id="taskPrompt" rows="5"
+              placeholder="พิมพ์งานที่ต้องการให้พนักงาน AI คนนี้ช่วยทำ..."
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-sm text-white focus:outline-none focus:border-emerald-400"></textarea>
+
+            <button id="runBtn" onclick="runAgentTask()"
+              class="w-full bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-slate-950 font-extrabold py-3.5 rounded-xl text-sm shadow-lg transition">
+              🚀 สั่งงานพนักงาน AI ทันที
             </button>
           </div>
 
-          <textarea id="promptInput" rows="5"
-            placeholder="พิมพ์รายละเอียดงาน วางรายการบิล หรือบอกเป้าหมายธุรกิจที่ต้องการให้ทีม AI จัดการ..."
-            class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
-
-          <button id="runBtn" onclick="runAgent()"
-            class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl transition shadow-lg shadow-emerald-500/10">
-            สั่งงานพนักงาน AI ทันที
-          </button>
-        </div>
-
-        <!-- กล่องแสดงผลลัพธ์ -->
-        <div class="space-y-2">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-semibold text-slate-400">ผลลัพธ์จากทีมงาน AI:</span>
-            <button onclick="copyResult()" class="text-xs text-emerald-400 hover:underline">คัดลอกผลลัพธ์</button>
-          </div>
-          <div id="outputBox"
-            class="min-h-[160px] bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 whitespace-pre-wrap leading-relaxed">
-            พร้อมรับคำสั่งครับ Mr. Genius (หัวหน้าสูงสุด) และทีมผู้เชี่ยวชาญพร้อมทำงาน...
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ส่วนแพ็กเกจราคา ($20 / $50 / $150) -->
-    <section id="pricingSection" class="space-y-5 pt-4 border-t border-slate-800">
-      <div class="text-center space-y-1">
-        <h2 class="text-2xl font-bold text-white">เลือกแพ็กเกจทีมพนักงาน AI</h2>
-        <p class="text-xs text-slate-400">รองรับทั้งชำระผ่าน USDT (ค่าธรรมเนียม 0%) และโอนผ่านธนาคาร / QR PromptPay</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- แพ็กเกจ $20 -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
-            <div class="text-xs font-semibold text-slate-400">STARTER</div>
-            <div class="text-3xl font-extrabold text-white">$20 <span class="text-xs font-normal text-slate-400">/ เดือน</span></div>
-            <p class="text-xs text-slate-400">เหมาะสำหรับผู้เริ่มต้นและร้านค้าขนาดเล็ก</p>
-            <ul class="text-xs text-slate-300 space-y-1.5 pt-2">
-              <li>✓ โควตาทีมผู้เชี่ยวชาญ 300 งาน / เดือน</li>
-              <li>✓ เรียกใช้หัวหน้า Mr. Genius ได้ 10 ครั้ง / เดือน</li>
-              <li>✓ ใช้งาน Mr. Ka, Mr. Jojo, Mr. Start, Mr. Fly</li>
-            </ul>
+            <div class="flex justify-between items-center text-xs text-slate-400">
+              <span>ผลลัพธ์การทำงานจากทีมสลอธ:</span>
+              <button onclick="copyResult()" class="text-amber-300 hover:underline">คัดลอกผลลัพธ์</button>
+            </div>
+            <div id="resultBox" class="bg-slate-900 border border-slate-800 rounded-xl p-4 text-xs md:text-sm text-slate-200 min-h-[160px] max-h-[300px] overflow-y-auto whitespace-pre-wrap leading-relaxed">
+              พร้อมรับคำสั่งครับ! เลือกตัวละครสลอธด้านซ้าย แล้วกด "✨ ใส่ตัวอย่างคำสั่งของตัวนี้" เพื่อดูฝีมือได้เลยครับ 🦥
+            </div>
           </div>
-          <button onclick="openCheckout('starter_20', 20, 300, 10)"
-            class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-xl text-xs transition">
-            เลือกแพ็กเกจ $20
-          </button>
-        </div>
-
-        <!-- แพ็กเกจ $50 -->
-        <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl p-5 flex flex-col justify-between space-y-4 relative">
-          <span class="absolute -top-3 right-4 bg-emerald-500 text-slate-950 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-            แนะนำ / คุ้มที่สุด
-          </span>
-          <div class="space-y-2">
-            <div class="text-xs font-semibold text-emerald-400">PRO TEAM</div>
-            <div class="text-3xl font-extrabold text-white">$50 <span class="text-xs font-normal text-slate-400">/ เดือน</span></div>
-            <p class="text-xs text-slate-400">สำหรับเจ้าของธุรกิจที่ต้องการทีมงานครบชุด</p>
-            <ul class="text-xs text-slate-300 space-y-1.5 pt-2">
-              <li>✓ โควตาทีมผู้เชี่ยวชาญ 1,000 งาน / เดือน</li>
-              <li>✓ เรียกใช้หัวหน้า Mr. Genius ได้ 40 ครั้ง / เดือน</li>
-              <li>✓ ปลดล็อกผู้เชี่ยวชาญครบทุกตำแหน่ง</li>
-            </ul>
-          </div>
-          <button onclick="openCheckout('pro_50', 50, 1000, 40)"
-            class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition">
-            เลือกแพ็กเกจ $50
-          </button>
-        </div>
-
-        <!-- แพ็กเกจ $150 -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-2">
-            <div class="text-xs font-semibold text-amber-400">ENTERPRISE</div>
-            <div class="text-3xl font-extrabold text-white">$150 <span class="text-xs font-normal text-slate-400">/ เดือน</span></div>
-            <p class="text-xs text-slate-400">สำหรับธุรกิจขนาดใหญ่และสายสเกลงานหนัก</p>
-            <ul class="text-xs text-slate-300 space-y-1.5 pt-2">
-              <li>✓ โควตาทีมผู้เชี่ยวชาญ 4,000 งาน / เดือน</li>
-              <li>✓ เรียกใช้หัวหน้า Mr. Genius ได้ 150 ครั้ง / เดือน</li>
-              <li>✓ ระบบประสานงานหลายเอเจนต์เต็มรูปแบบ</li>
-            </ul>
-          </div>
-          <button onclick="openCheckout('enterprise_150', 150, 4000, 150)"
-            class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-xl text-xs transition">
-            เลือกแพ็กเกจ $150
-          </button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ส่วนระบบพาร์ทเนอร์ / แนะนำเพื่อนรับค่าคอม 10% - 20% -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="space-y-1">
-        <h3 class="text-base font-bold text-white">โปรแกรมพาร์ทเนอร์แนะนำลูกค้า (รับค่าคอม 10% – 20% ทุกเดือน)</h3>
-        <p class="text-xs text-slate-400">แชร์ลิงก์แนะนำของคุณ เมื่อมีผู้สมัครและชำระแพ็กเกจ รับส่วนแบ่งรายได้ทันที</p>
-      </div>
-      <div class="flex w-full md:w-auto gap-2">
-        <input id="refLinkBox" type="text" readonly
-          class="w-full md:w-64 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-emerald-300" />
-        <button onclick="copyRefLink()"
-          class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-xs whitespace-nowrap">
-          คัดลอกลิงก์
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: ตารางแพ็กเกจราคา & ชำระเงิน (PRICING & PAYMENT MODAL)       -->
+  <!-- ===================================================================== -->
+  <section id="pricing" class="max-w-6xl mx-auto px-4 py-16 space-y-10">
+    <div class="text-center max-w-2xl mx-auto space-y-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Simple & Transparent Pricing</span>
+      <h2 class="text-2xl md:text-4xl font-extrabold text-white">เลือกแพ็กเกจจ้างทีมสลอธ AI ของคุณ</h2>
+      <p class="text-xs md:text-sm text-slate-400">จ่ายครั้งเดียวใช้งานได้ทั้ง 10 ตำแหน่ง รองรับ USDT (0% ค่าธรรมเนียม) และโอนผ่านธนาคาร</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Starter $20 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-slate-400 uppercase">Starter Pack</div>
+          <div class="text-4xl font-extrabold text-white">$20 <span class="text-sm font-normal text-slate-400">/ เดือน</span></div>
+          <p class="text-xs text-slate-400">เหมาะสำหรับมือใหม่ เริ่มปั้นธุรกิจกับ Mr. Start และจัดการร้านค้าคนเดียว</p>
+          <ul class="space-y-2 text-xs text-slate-300 pt-3 border-t border-slate-800">
+            <li>✅ ใช้งานทีมสลอธผู้เชี่ยวชาญ <strong>300 งาน/เดือน</strong></li>
+            <li>✅ สั่งงานหัวหน้าใหญ่ Mr. Genius <strong>10 ครั้ง/เดือน</strong></li>
+            <li>✅ ปลดล็อกครบทั้ง 10 ตัวละคร (Start, Ka, Jojo, Fly, San, Toeng ฯลฯ)</li>
+            <li>✅ รับลิงก์พาร์ทเนอร์แนะนำเพื่อนรับค่าคอม 10%</li>
+          </ul>
+        </div>
+        <button onclick="openPayModal(20, 'Starter Pack ($20)')" class="w-full bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-white font-bold py-3 rounded-xl text-xs transition">
+          เลือกแพ็กเกจ Starter ($20)
         </button>
       </div>
-    </section>
 
-  </main>
-
-  <!-- หน้าต่างชำระเงิน (Modal) -->
-  <div id="checkoutModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-        <h3 class="font-bold text-white text-base">ชำระเงินอัปเกรดแพ็กเกจ</h3>
-        <button onclick="closeCheckout()" class="text-slate-400 hover:text-white text-sm">✕</button>
-      </div>
-
-      <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center text-sm">
-        <span id="selectedPlanName" class="text-slate-300">แพ็กเกจ: -</span>
-        <span id="selectedPlanPrice" class="font-bold text-emerald-400 text-lg">$0</span>
-      </div>
-
-      <div class="space-y-2 text-xs">
-        <label class="text-slate-400 block">เลือกช่องทางชำระเงิน:</label>
-        <select id="payMethod" onchange="togglePayDetails()"
-          class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white">
-          <option value="usdt">1. โอน USDT (TRC-20 / BEP-20) — ฟรีค่าธรรมเนียม</option>
-          <option value="fiat_qr">2. โอนเงินธนาคาร / สแกน QR PromptPay (เงินบาท)</option>
-        </select>
-      </div>
-
-      <div id="usdtBox" class="bg-slate-950 border border-emerald-500/30 rounded-xl p-3 text-xs space-y-1">
-        <div class="text-emerald-400 font-semibold">กระเป๋า USDT (เครือข่าย TRC-20 / BEP-20):</div>
-        <div class="font-mono text-[11px] bg-slate-900 p-2 rounded select-all text-slate-200 break-all">
-          TYourWalletAddressHere1234567890USDT
+      <!-- Pro $50 (Popular) -->
+      <div class="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-amber-400 rounded-3xl p-6 flex flex-col justify-between space-y-6 relative shadow-xl shadow-amber-400/10">
+        <span class="absolute -top-3 right-6 bg-amber-400 text-slate-950 text-[11px] font-extrabold px-3 py-1 rounded-full">
+          🔥 ขายดีที่สุด (แนะนำ)
+        </span>
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-amber-400 uppercase">Pro Business</div>
+          <div class="text-4xl font-extrabold text-white">$50 <span class="text-sm font-normal text-slate-400">/ เดือน</span></div>
+          <p class="text-xs text-slate-300">สำหรับเจ้าของธุรกิจออนไลน์ ทีมขาย และผู้ส่งออกที่ต้องการใช้งานทุกวัน</p>
+          <ul class="space-y-2 text-xs text-slate-200 pt-3 border-t border-slate-800">
+            <li>✅ ใช้งานทีมสลอธผู้เชี่ยวชาญ <strong>1,000 งาน/เดือน</strong></li>
+            <li>✅ สั่งงานหัวหน้าใหญ่ Mr. Genius <strong>40 ครั้ง/เดือน</strong></li>
+            <li>✅ ปลดล็อกครบทั้ง 10 ตัวละคร + คิวงานความเร็วสูง</li>
+            <li>✅ Mr. San & Mr. Toeng ดูแลระบบเงินและสัญญาเต็มรูปแบบ</li>
+          </ul>
         </div>
-        <div class="text-slate-400">โอนตามยอดดอลลาร์ด้านบน แล้วนำเลข TxID มากรอกยืนยัน</div>
+        <button onclick="openPayModal(50, 'Pro Business ($50)')" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 rounded-xl text-xs shadow-lg transition">
+          สมัครแพ็กเกจ Pro ($50)
+        </button>
       </div>
 
-      <div id="fiatBox" class="hidden bg-slate-950 border border-amber-500/30 rounded-xl p-3 text-xs space-y-1">
-        <div class="text-amber-400 font-semibold">บัญชีธนาคาร / QR PromptPay (สำหรับลูกค้าทั่วไป):</div>
-        <div class="text-slate-200">ธนาคารกสิกรไทย • เลขบัญชี: 000-0-00000-0</div>
-        <div class="text-slate-400">ชื่อบัญชี: บจก. เอไอ เอเจนต์ ฮับ (คิดเรท ~34 บาท/ดอลลาร์)</div>
+      <!-- Enterprise $150 -->
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="text-xs font-bold text-emerald-400 uppercase">Enterprise Agency</div>
+          <div class="text-4xl font-extrabold text-white">$150 <span class="text-sm font-normal text-slate-400">/ เดือน</span></div>
+          <p class="text-xs text-slate-400">สำหรับบริษัท เอเจนซี่ และทีมงานขนาดใหญ่ที่รันงานหนักตลอด 24 ชม.</p>
+          <ul class="space-y-2 text-xs text-slate-300 pt-3 border-t border-slate-800">
+            <li>✅ ใช้งานทีมสลอธผู้เชี่ยวชาญ <strong>4,000 งาน/เดือน</strong></li>
+            <li>✅ สั่งงานหัวหน้าใหญ่ Mr. Genius <strong>150 ครั้ง/เดือน</strong></li>
+            <li>✅ ปลดล็อกครบทั้ง 10 ตัวละคร แบบไม่จำกัดโปรเจกต์</li>
+            <li>✅ สิทธิ์พาร์ทเนอร์ระดับ VIP + ซัพพอร์ตเร่งด่วน</li>
+          </ul>
+        </div>
+        <button onclick="openPayModal(150, 'Enterprise Agency ($150)')" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-3 rounded-xl text-xs transition">
+          เลือกแพ็กเกจ Enterprise ($150)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: ระบบพาร์ทเนอร์ MR. SAN (PARTNER 10% COMMISSION)              -->
+  <!-- ===================================================================== -->
+  <section id="partner" class="max-w-5xl mx-auto px-4 pb-16">
+    <div class="bg-gradient-to-r from-amber-500/10 via-slate-900 to-emerald-500/10 border border-amber-400/30 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <div class="text-xs font-bold text-amber-400">🪙 ดูแลโดย Mr. San — ฝ่ายการเงินคริปโต & พาร์ทเนอร์</div>
+        <h3 class="text-xl md:text-2xl font-extrabold text-white">แชร์ลิงก์แนะนำเพื่อน รับค่าคอมมิชชัน 10% ทุกบิล!</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          เมื่อเพื่อนของคุณสมัครแพ็กเกจ $20, $50 หรือ $150 ผ่านรหัสพาร์ทเนอร์ของคุณ รับส่วนแบ่งทันที $2 / $5 / $15 ต่อบิล
+          ตรวจสอบยอดโปร่งใสและรับโอนเป็น USDT (TRC20/BEP20) หรือบัญชีธนาคารได้ทันที
+        </p>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 w-full md:w-80 space-y-2 text-xs">
+        <div class="text-slate-400">สร้างรหัสแนะนำของคุณ (เช่น ชื่อเล่น/อีเมล):</div>
+        <input id="myRefCode" type="text" placeholder="เช่น boss_sloth" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <button onclick="copyPartnerLink()" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold py-2 rounded-lg">
+          📋 คัดลอกลิงก์พาร์ทเนอร์ของฉัน
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ดูตัวอย่างผลงานจริงของสลอธแต่ละตัว (DEMO PREVIEW MODAL)       -->
+  <!-- ===================================================================== -->
+  <div id="demoModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="demoModalAvatar" class="w-14 h-14 rounded-2xl bg-slate-800 flex items-center justify-center"></div>
+          <div>
+            <h3 id="demoModalTitle" class="text-lg font-extrabold text-white"></h3>
+            <p id="demoModalRole" class="text-xs text-amber-400"></p>
+          </div>
+        </div>
+        <button onclick="closeDemoModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
       </div>
 
-      <div class="space-y-2 text-xs">
-        <input id="txInput" type="text" placeholder="กรอกเลข TxID (คริปโต) หรือ เลขอ้างอิงสลิปโอนเงิน"
-          class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white" />
-        <input id="refCodeInput" type="text" placeholder="รหัสผู้แนะนำ (ถ้ามี)"
-          class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-white" />
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs">
+        <div class="text-slate-400 font-semibold">📌 ตัวอย่างคำสั่งที่ลูกค้าพิมพ์:</div>
+        <div id="demoModalPrompt" class="text-emerald-300 bg-slate-900 p-2.5 rounded-lg"></div>
+        <div class="text-slate-400 font-semibold pt-2">✅ ตัวอย่างผลงานที่สลอธตัวนี้ทำให้จริง:</div>
+        <div id="demoModalOutput" class="text-slate-200 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto bg-slate-900 p-3 rounded-lg"></div>
       </div>
 
-      <button onclick="confirmPayment()"
-        class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-xl text-xs">
-        ยืนยันการชำระเงินและเปิดใช้งานโควตา
-      </button>
+      <div class="flex gap-2">
+        <button id="demoUseBtn" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-xl text-xs">
+          🚀 สั่งงานตัวนี้ทันที
+        </button>
+        <button onclick="closeDemoModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2.5 rounded-xl text-xs">
+          ปิดหน้าต่าง
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: หน้าต่างชำระเงินจริง (ส่งเข้าตาราง TRANSACTIONS ของ ADMIN)    -->
+  <!-- ===================================================================== -->
+  <div id="payModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-xs">
+      <div class="flex justify-between items-center">
+        <h3 id="payModalTitle" class="text-base font-extrabold text-amber-400">ชำระเงินสมัครแพ็กเกจ</h3>
+        <button onclick="closePayModal()" class="text-slate-400 hover:text-white text-base">✕</button>
+      </div>
+
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5">
+        <div class="text-slate-400">ช่องทางชำระเงิน (ดูแลโดย Mr. San):</div>
+        <div class="text-emerald-400 font-bold">• USDT (TRC20 / BEP20) — ค่าธรรมเนียม 0%</div>
+        <div class="font-mono text-[11px] bg-slate-900 p-2 rounded text-slate-200 select-all">
+          TYourUSDTWalletAddressHere123456789
+        </div>
+        <div class="text-slate-300 pt-1">• โอนธนาคาร / QR PromptPay (คิดเรต 34 บาท/$1)</div>
+      </div>
+
+      <div class="space-y-2.5">
+        <input id="payEmail" type="email" placeholder="อีเมลของคุณ (เพื่อรับสิทธิ์และโควตา)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <select id="payChannel" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white">
+          <option value="USDT">โอนผ่าน USDT (0% Fee)</option>
+          <option value="BANK">โอนผ่านธนาคาร / QR Code</option>
+        </select>
+        <input id="payTxRef" type="text" placeholder="วางเลข TxID (คริปโต) หรือ เวลา/เลขที่สลิปโอนเงิน" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <input id="payRefBy" type="text" placeholder="รหัสพาร์ทเนอร์ผู้แนะนำ (ถ้ามี)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+      </div>
+
+      <button onclick="submitPayment()" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 rounded-xl">
+        ✅ แจ้งชำระเงิน (ส่งเข้าคิวอนุมัติทันที)
+      </button>
+      <p id="payStatus" class="text-center text-emerald-400"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 space-y-1">
+    <div>© 2026 AI Agent Hub — บริหารทีมพนักงานสลอธ AI ครบ 10 ตำแหน่ง 24 ชั่วโมง</div>
+    <div>Mr. Genius • Mr. Start • Mr. Ka • Mr. Jojo • Mr. Fly • Mr. San • Mr. Toeng • Mr. Care • Mr. Stock • Mr. Data</div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: ข้อมูลสลอธทั้ง 10 ตัว + SVG การ์ตูนน่ารัก + เชื่อม SUPABASE -->
+  <!-- ===================================================================== -->
   <script>
-    let state = JSON.parse(localStorage.getItem("ai_agent_hub_state_v2")) || {
-      plan: "ทดลองฟรี",
-      maxQuota: 5,
-      usedQuota: 0,
-      maxGeniusQuota: 2,
-      usedGeniusQuota: 0,
-      selectedAgent: "mr_genius"
-    };
+    // =========================================================================
+    // ใส่คีย์ Supabase ของคุณ (ชุดเดียวกับใน admin.html) เพื่อรับบิลเข้าหลังบ้านจริง
+    // =========================================================================
+    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const sb = (SUPABASE_URL.includes("YOUR_PROJECT_ID"))
+      ? null
+      : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let pendingCheckout = { code: "", price: 0, quota: 0, geniusQuota: 0 };
+    // ฟังก์ชันวาดการ์ตูนสลอธน่ารักเฉพาะตัว (SVG Avatar)
+    function makeSlothSVG(bgColor, accessoryEmoji, hatColor) {
+      return `
+        <svg viewBox="0 0 120 120" class="w-16 h-16 mx-auto drop-shadow-md">
+          <circle cx="60" cy="60" r="56" fill="${bgColor}" />
+          <!-- หูสลอธ -->
+          <circle cx="28" cy="52" r="12" fill="#78553a" />
+          <circle cx="92" cy="52" r="12" fill="#78553a" />
+          <!-- หัวสลอธ -->
+          <ellipse cx="60" cy="64" rx="36" ry="32" fill="#9c7352" />
+          <!-- หน้ากากสีครีม -->
+          <ellipse cx="60" cy="67" rx="28" ry="23" fill="#f5e6d3" />
+          <!-- แถบตาเอกลักษณ์สลอธ -->
+          <ellipse cx="46" cy="62" rx="10" ry="7" transform="rotate(-15 46 62)" fill="#5c3d28" />
+          <ellipse cx="74" cy="62" rx="10" ry="7" transform="rotate(15 74 62)" fill="#5c3d28" />
+          <!-- ดวงตากลมโตน่ารัก -->
+          <circle cx="47" cy="62" r="3.5" fill="#ffffff" />
+          <circle cx="73" cy="62" r="3.5" fill="#ffffff" />
+          <circle cx="47.5" cy="62" r="2" fill="#0f172a" />
+          <circle cx="72.5" cy="62" r="2" fill="#0f172a" />
+          <!-- จมูกและรอยยิ้ม -->
+          <ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#3b2618" />
+          <path d="M52 77 Q60 83 68 77" stroke="#3b2618" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <!-- หมวก/สัญลักษณ์ประจำตำแหน่ง -->
+          <rect x="34" y="26" width="52" height="10" rx="5" fill="${hatColor}" />
+          <text x="60" y="24" font-size="22" text-anchor="middle">${accessoryEmoji}</text>
+        </svg>
+      `;
+    }
 
-    // Mr. Genius ใช้โมเดลเรือธงราคาสูงสุด (gemini-4-carbon) ส่วนทีมงานใช้รุ่นประหยัด (gemini-3.1-flash-lite)
-    const AGENT_CONFIG = {
-      mr_genius: {
-        model: "gemini-4-carbon",
-        maxTokens: 900,
+    // ข้อมูลสลอธทั้ง 10 ตัวครบทุกตำแหน่ง (รวม Mr. San และ Mr. Toeng)
+    const SLOTH_AGENTS = [
+      {
+        id: "genius",
+        name: "Mr. Genius",
+        thaiName: "มิสเตอร์จีเนียส",
+        role: "ประธานบริหาร & หัวหน้าวางกลยุทธ์",
+        badge: "เรือธง • ฉลาดที่สุด",
+        badgeColor: "bg-amber-400 text-slate-950",
+        bgColor: "#fef3c7",
+        hatColor: "#f59e0b",
+        emoji: "👑",
+        model: "gemini-2.5-pro",
         isGenius: true,
-        prompt: "คุณคือ Mr. Genius หัวหน้าสูงสุดของ AI Agent Hub ที่มีปัญญาวิเคราะห์ระดับสูง วางกลยุทธ์เชิงลึก แยกความเสี่ยง และสั่งการเป็นลำดับขั้นชัดเจน กระชับ ตรงประเด็น"
+        shortBio: "สมองกลระดับผู้บริหาร วิเคราะห์ธุรกิจเชิงลึก วางแผนกลยุทธ์ใหญ่ และสั่งกระจายงานให้ลูกน้องทั้ง 9 แผนก",
+        samplePrompt: "วางแผนธุรกิจส่งออกต้นไม้ไปดูไบ งบเริ่มต้น 100,000 บาท ให้คืนทุนใน 3 เดือน พร้อมแบ่งงานให้ทีมสลอธ",
+        sampleOutput: "👑 แผนกลยุทธ์จาก Mr. Genius:\n1. คัดสายพันธุ์ทนร้อนและเป็นที่นิยมในดูไบ (เช่น อินทผลัมประดับ / บอนไซไม้ไทย)\n2. มอบหมาย Mr. Fly เช็กใบรับรองปลอดศัตรูพืช (Phytosanitary) และค่าขนส่งทางเรือ/อากาศ\n3. มอบหมาย Mr. San ตั้งระบบรับมัดจำ 50% ด้วย USDT ลดค่าธรรมเนียมโอนระหว่างประเทศ\n4. มอบหมาย Mr. Toeng ร่างสัญญาซื้อขายระหว่างประเทศป้องกันความเสี่ยง"
       },
-      mr_ka: {
-        model: "gemini-3.1-flash-lite",
-        maxTokens: 500,
+      {
+        id: "start",
+        name: "Mr. Start",
+        thaiName: "มิสเตอร์สตาร์ต",
+        role: "ผู้เชี่ยวชาญปั้นธุรกิจจากศูนย์ (Zero-to-Business)",
+        badge: "เหมาะสำหรับมือใหม่",
+        badgeColor: "bg-emerald-400 text-slate-950",
+        bgColor: "#d1fae5",
+        hatColor: "#10b981",
+        emoji: "🚀",
+        model: "gemini-2.5-flash-lite",
         isGenius: false,
-        prompt: "คุณคือ Mr. Ka ผู้เชี่ยวชาญแยกบิล บัญชี และตัวเลข สรุปข้อมูลเป็นตารางหรือรายการตัวเลขที่อ่านง่ายและแม่นยำ ตอบกระชับ"
+        shortBio: "จับมือสอนคนไม่มีทุนหรือมือใหม่เริ่มต้นจาก 0 บอกทีละก้าวว่าต้องขายอะไร หาลูกค้ายังไง ตั้งราคาเท่าไหร่",
+        samplePrompt: "ฉันไม่มีทุนเลย แต่อยากมีรายได้เสริมออนไลน์วันละ 1,000 บาท เริ่มยังไงดีใน 7 วัน?",
+        sampleOutput: "🚀 แผนเริ่มต้นจากศูนย์โดย Mr. Start:\n• วันที่ 1-2: เปิดรับพรีออเดอร์สินค้าไม่ต้องสต็อก (Dropship / นายหน้า)\n• วันที่ 3-4: ใช้ Mr. Jojo เขียนโพสต์รีวิว 5 คอนเทนต์ลงกลุ่มเป้าหมาย\n• วันที่ 5-7: ปิดการขายรับเงินโอนก่อนสั่งของจริง กำไรส่วนต่าง 25-35% ต่อชิ้น"
       },
-      mr_jojo: {
-        model: "gemini-3.1-flash-lite",
-        maxTokens: 500,
+      {
+        id: "ka",
+        name: "Mr. Ka",
+        thaiName: "มิสเตอร์ก้า",
+        role: "หัวหน้าฝ่ายบัญชี & แยกบิลตัวเลข",
+        badge: "แม่นยำใน 3 วิ",
+        badgeColor: "bg-cyan-400 text-slate-950",
+        bgColor: "#cffafe",
+        hatColor: "#06b6d4",
+        emoji: "🧮",
+        model: "gemini-2.5-flash-lite",
         isGenius: false,
-        prompt: "คุณคือ Mr. Jojo นักการตลาดและนักเขียนคอนเทนต์ เขียนแคปชั่นและสคริปต์ขายของที่ดึงดูดและปิดการขายได้ทันที กระชับ"
+        shortBio: "โยนข้อความรายการรายรับ-รายจ่ายยุ่งๆ เข้ามา จัดตารางแยกหมวดหมู่ คำนวณต้นทุน-กำไรสุทธิให้ทันที",
+        samplePrompt: "สรุปยอดวันนี้: ขายต้นไม้ 15,000 บาท, ค่าปุ๋ย 1,200, ค่ากล่องแพ็ก 850, ค่าน้ำมันรถ 600, ลูกค้าโอนมัดจำเพิ่ม 5,000",
+        sampleOutput: "🧮 สรุปบัญชีโดย Mr. Ka:\n• รายรับรวม: 20,000 บาท (ขายสด 15,000 + มัดจำ 5,000)\n• รายจ่ายรวม: 2,650 บาท (ปุ๋ย 1,200 + กล่อง 850 + น้ำมัน 600)\n• กำไรสุทธิคงเหลือ: +17,350 บาท (อัตรากำไร 86.75%)"
       },
-      mr_start: {
-        model: "gemini-3.1-flash-lite",
-        maxTokens: 600,
+      {
+        id: "jojo",
+        name: "Mr. Jojo",
+        thaiName: "มิสเตอร์โจโจ้",
+        role: "หัวหน้าฝ่ายการตลาด & ปิดการขาย",
+        badge: "สายปั่นยอดขาย",
+        badgeColor: "bg-pink-400 text-slate-950",
+        bgColor: "#fce7f3",
+        hatColor: "#ec4899",
+        emoji: "📣",
+        model: "gemini-2.5-flash-lite",
         isGenius: false,
-        prompt: "คุณคือ Mr. Start ผู้เชี่ยวชาญ Zero-to-Business วางแผนเริ่มธุรกิจจากศูนย์สำหรับคนไม่มีทุน เป็นขั้นตอน 1-2-3 ที่ทำตามได้จริงทันที"
+        shortBio: "เขียนโพสต์ขายของ แคปชั่นเรียกยอดไลก์ สคริปต์คลิปสั้น และบทตอบแชตลูกค้าให้ตัดสินใจโอนไว",
+        samplePrompt: "เขียนแคปชั่นขายแพ็กเกจ AI Agent Hub และสคริปต์ตอบลูกค้าที่ทักมาถามว่าแพงไหม",
+        sampleOutput: "📣 แคปชั่นโดย Mr. Jojo:\n\"จ้างลูกจ้าง 1 คนเดือนละ 15,000 แต่ที่นี่จ้างทีมสลอธ AI ครบ 10 แผนกเริ่มต้นแค่ $20! ทำงาน 24 ชม. ไม่บ่น ไม่ลา\"\n\n💬 สคริปต์ตอบแชต: \"ตกวันละไม่ถึง 25 บาทครับพี่ แต่ได้ทั้งนักบัญชี นักการตลาด และทนายร่างสัญญาครบทีมเลยครับ\""
       },
-      mr_fly: {
-        model: "gemini-3.1-flash-lite",
-        maxTokens: 550,
+      {
+        id: "fly",
+        name: "Mr. Fly",
+        thaiName: "มิสเตอร์ฟลาย",
+        role: "ผู้เชี่ยวชาญการเดินทาง & โลจิสติกส์ส่งออก",
+        badge: "ส่งออก & ทริปธุรกิจ",
+        badgeColor: "bg-sky-400 text-slate-950",
+        bgColor: "#e0f2fe",
+        hatColor: "#0284c7",
+        emoji: "✈️",
+        model: "gemini-2.5-flash-lite",
         isGenius: false,
-        prompt: "คุณคือ Mr. Fly ผู้เชี่ยวชาญการเดินทาง โลจิสติกส์ และการส่งออก สรุปเส้นทาง เอกสาร และต้นทุนให้ชัดเจน กระชับ"
+        shortBio: "เช็กเอกสารส่งออก-นำเข้า คำนวณค่าขนส่งระหว่างประเทศ และวางแผนเดินทางติดต่อธุรกิจให้ครบจบ",
+        samplePrompt: "ต้องเตรียมเอกสารอะไรบ้างสำหรับการส่งออกสินค้าเกษตร/ต้นไม้จากไทยไปตะวันออกกลาง?",
+        sampleOutput: "✈️ เช็กลิสต์ส่งออกโดย Mr. Fly:\n1. Commercial Invoice & Packing List\n2. ใบรับรองปลอดศัตรูพืช (Phytosanitary Certificate) จากกรมวิชาการเกษตร\n3. ใบรับรองถิ่นกำเนิดสินค้า (Certificate of Origin)\n4. ใบอนุญาตนำเข้า (Import Permit) ของผู้ซื้อปลายทาง"
+      },
+      {
+        id: "san",
+        name: "Mr. San",
+        thaiName: "มิสเตอร์แซน",
+        role: "ผู้เชี่ยวชาญระบบชำระเงิน คริปโต (USDT) & พาร์ทเนอร์",
+        badge: "การเงิน & ค่าคอม 10%",
+        badgeColor: "bg-yellow-400 text-slate-950",
+        bgColor: "#fef9c3",
+        hatColor: "#eab308",
+        emoji: "🪙",
+        model: "gemini-2.5-flash-lite",
+        isGenius: false,
+        shortBio: "ดูแลระบบรับเงิน USDT (0% ค่าธรรมเนียม) ตรวจสอบสลิป/TxID และคำนวณค่าคอมมิชชันพาร์ทเนอร์ 10% อย่างแม่นยำ",
+        samplePrompt: "คำนวณส่วนแบ่งพาร์ทเนอร์ถ้ามีคนสมัครผ่านลิงก์เรา: แพ็กเกจ $20 จำนวน 10 คน, $50 จำนวน 5 คน, $150 จำนวน 2 คน",
+        sampleOutput: "🪙 สรุปยอดพาร์ทเนอร์โดย Mr. San:\n• ยอดขายรวม: ($20×10) + ($50×5) + ($150×2) = $750\n• ค่าคอมมิชชันของคุณ (10%): $75.00 USDT (รับเต็มไม่หักค่าธรรมเนียม)"
+      },
+      {
+        id: "toeng",
+        name: "Mr. Toeng",
+        thaiName: "มิสเตอร์เติ่ง",
+        role: "ผู้เชี่ยวชาญกฎหมาย สัญญา & ความปลอดภัยธุรกิจ",
+        badge: "ร่างสัญญา & คุ้มครองธุรกิจ",
+        badgeColor: "bg-indigo-400 text-slate-950",
+        bgColor: "#e0e7ff",
+        hatColor: "#6366f1",
+        emoji: "🛡️",
+        model: "gemini-2.5-flash-lite",
+        isGenius: false,
+        shortBio: "ร่างสัญญาซื้อขาย สัญญาพาร์ทเนอร์ นโยบายคืนเงิน และเช็กจุดเสี่ยงทางกฎหมายเพื่อปกป้องเจ้าของธุรกิจ",
+        samplePrompt: "ร่างข้อตกลงมัดจำสินค้า 50% เพื่อป้องกันลูกค้ายกเลิกออเดอร์กลางคัน",
+        sampleOutput: "🛡️ ร่างข้อตกลงโดย Mr. Toeng:\n\"ข้อ 3. การชำระเงินมัดจำ: ผู้ซื้อตกลงชำระเงินมัดจำร้อยละ 50 ของมูลค่าสินค้าทั้งหมดในวันทำสัญญา หากผู้ซื้อยกเลิกคำสั่งซื้อภายหลัง ผู้ขายมีสิทธิ์ริบเงินมัดจำเพื่อชดเชยต้นทุนการเตรียมสินค้าทั้งหมด\""
+      },
+      {
+        id: "care",
+        name: "Mr. Care",
+        thaiName: "มิสเตอร์แคร์",
+        role: "หัวหน้าฝ่ายบริการลูกค้า & แอดมินตอบแชต 24 ชม.",
+        badge: "ดูแลลูกค้า 24 ชม.",
+        badgeColor: "bg-teal-400 text-slate-950",
+        bgColor: "#ccfbf1",
+        hatColor: "#14b8a6",
+        emoji: "🎧",
+        model: "gemini-2.5-flash-lite",
+        isGenius: false,
+        shortBio: "ตอบคำถามลูกค้า แก้ปัญหาเฉพาะหน้า รับเรื่องเคลมสินค้าด้วยภาษาสุภาพอบอุ่น รักษาลูกค้าเก่าให้ซื้อซ้ำ",
+        samplePrompt: "ลูกค้าบ่นว่าขนส่งส่งของช้ากว่ากำหนด 1 วัน ช่วยเขียนข้อความขอโทษและดูแลใจลูกค้าหน่อย",
+        sampleOutput: "🎧 ข้อความดูแลลูกค้าโดย Mr. Care:\n\"ต้องขออภัยคุณลูกค้าเป็นอย่างสูงเลยนะครับที่พัสดุล่าช้ากว่ากำหนด ตอนนี้ทางเราเร่งติดตามกับขนส่งให้เป็นกรณีพิเศษแล้วครับ และขอมอบส่วนลดพิเศษ 10% สำหรับออเดอร์ถัดไปแทนคำขอโทษนะครับ\""
+      },
+      {
+        id: "stock",
+        name: "Mr. Stock",
+        thaiName: "มิสเตอร์สต็อก",
+        role: "ผู้จัดการคลังสินค้า & เปรียบเทียบจัดซื้อ",
+        badge: "คุมสต็อกไม่ให้ขาด",
+        badgeColor: "bg-orange-400 text-slate-950",
+        bgColor: "#ffedd5",
+        hatColor: "#f97316",
+        emoji: "📦",
+        model: "gemini-2.5-flash-lite",
+        isGenius: false,
+        shortBio: "คำนวณจุดสั่งซื้อสินค้าเพิ่ม วางแผนบริหารสต็อกไม่ให้เงินจม และเปรียบเทียบต้นทุนซัพพลายเออร์",
+        samplePrompt: "สินค้าขายได้วันละ 12 ชิ้น ซัพพลายเออร์ใช้เวลาส่งของ 5 วัน ควรสั่งเพิ่มเมื่อเหลือสต็อกกี่ชิ้น?",
+        sampleOutput: "📦 คำนวณสต็อกโดย Mr. Stock:\n• ยอดใช้ระหว่างรอของ: 12 ชิ้น × 5 วัน = 60 ชิ้น\n• สต็อกสำรองกันขาด (Safety Stock 2 วัน): 24 ชิ้น\n• จุดสั่งซื้อเพิ่ม (Reorder Point): สั่งทันทีเมื่อเหลือ 84 ชิ้นครับ"
+      },
+      {
+        id: "data",
+        name: "Mr. Data",
+        thaiName: "มิสเตอร์ดาต้า",
+        role: "นักวิเคราะห์ข้อมูล & วิจัยคู่แข่ง",
+        badge: "เจาะลึกเทรนด์ & คู่แข่ง",
+        badgeColor: "bg-purple-400 text-slate-950",
+        bgColor: "#f3e8ff",
+        hatColor: "#a855f7",
+        emoji: "📊",
+        model: "gemini-2.5-flash-lite",
+        isGenius: false,
+        shortBio: "วิเคราะห์จุดแข็ง-จุดอ่อนคู่แข่ง เจาะเทรนด์สินค้าขายดี และสรุปข้อมูลให้เจ้าของธุรกิจตัดสินใจแม่นยำ",
+        samplePrompt: "วิเคราะห์จุดต่างที่ทำให้ AI Agent Hub ชนะคู่แข่งที่ขายคอร์สสอน AI ทั่วไป",
+        sampleOutput: "📊 รายงานวิเคราะห์โดย Mr. Data:\n1. คู่แข่งขาย 'ความรู้' ลูกค้าต้องไปทำเอง แต่เราขาย 'พนักงานสำเร็จรูป 10 ตัว' กดใช้ได้ทันที\n2. มีระบบรับชำระ USDT + พาร์ทเนอร์ 10% ทำให้เกิดการบอกต่อแบบไวรัลเร็วกว่า"
       }
-    };
+    ];
 
-    const SAMPLE_PROMPTS = {
-      mr_genius: "วิเคราะห์โครงสร้างธุรกิจ AI Agent Hub แบบหลายเอเจนต์ เมื่อให้ Mr. Genius เป็นหัวหน้าสูงสุด และหาจุดอุดรอยรั่วต้นทุนพร้อมแผนเพิ่มยอดสมาชิกถึง 10,000 คน",
-      mr_ka: "แยกหมวดหมู่รายรับรายจ่ายนี้: ขายของได้ 45,000 บาท, ค่าแอด 8,500 บาท, ค่าแพ็กของ 1,200 บาท, ค่าส่ง 3,400 บาท สรุปกำไรสุทธิ",
-      mr_jojo: "เขียนแคปชั่นขายคอร์สหรือบริการทีมงาน AI ราคาเริ่มต้น 680 บาท/เดือน สำหรับเจ้าของร้านที่ไม่มีเวลา",
-      mr_start: "ฉันไม่มีทุนเลย แต่อยากเริ่มธุรกิจนายหน้าหรือส่งออกสินค้าไทยไปต่างประเทศ เริ่มยังไงใน 7 วันแรก?",
-      mr_fly: "วางแผนขั้นตอนและเอกสารเบื้องต้นสำหรับการส่งออกต้นไม้ไปดูไบ"
-    };
+    let selectedAgent = SLOTH_AGENTS[0];
+    let currentPayAmount = 50;
 
-    function updateUI() {
-      const remainingTeam = Math.max(0, state.maxQuota - state.usedQuota);
-      const remainingGenius = Math.max(0, state.maxGeniusQuota - state.usedGeniusQuota);
-      document.getElementById("planBadge").textContent = `แพ็กเกจ: ${state.plan}`;
-      document.getElementById("geniusBadge").textContent = `Mr. Genius: ${remainingGenius} / ${state.maxGeniusQuota} ครั้ง`;
-      document.getElementById("quotaBadge").textContent = `โควตาทีม: ${remainingTeam} / ${state.maxQuota} งาน`;
-      localStorage.setItem("ai_agent_hub_state_v2", JSON.stringify(state));
+    // โควตาเริ่มต้นในเครื่อง (และซิงก์กับ Supabase เมื่ออนุมัติ)
+    let quotas = JSON.parse(localStorage.getItem("sloth_quotas") || '{"plan":"ทดลองฟรี","genius":2,"team":10}');
+
+    function updateQuotaBadges() {
+      document.getElementById("badgePlan").innerHTML = `แพ็กเกจ: <strong class="text-white">${quotas.plan}</strong>`;
+      document.getElementById("badgeGenius").textContent = `${quotas.genius}`;
+      document.getElementById("badgeTeam").textContent = `${quotas.team}`;
     }
 
-    function selectAgent(agentKey, btnEl) {
-      state.selectedAgent = agentKey;
-      document.querySelectorAll(".agent-btn").forEach(b => {
-        b.classList.remove("border-emerald-500", "bg-emerald-500/10", "border-amber-400", "bg-amber-500/10");
-        b.classList.add("border-slate-800", "bg-slate-950");
+    // วาดการ์ดสลอธทั้ง 10 ตัวในโซนแนะนำตัว + รายการเลือกใน Workspace
+    function renderAllSloths() {
+      const grid = document.getElementById("slothShowcaseGrid");
+      const selector = document.getElementById("agentSelectorList");
+      grid.innerHTML = "";
+      selector.innerHTML = "";
+
+      SLOTH_AGENTS.forEach((agent) => {
+        const svg = makeSlothSVG(agent.bgColor, agent.emoji, agent.hatColor);
+
+        // 1. การ์ดแนะนำตัวบนหน้าเว็บ
+        const card = document.createElement("div");
+        card.className = "sloth-card bg-slate-900 border border-slate-800 hover:border-amber-400/60 rounded-3xl p-5 flex flex-col justify-between transition duration-200 shadow-lg";
+        card.innerHTML = `
+          <div class="space-y-3 text-center">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${agent.badgeColor}">${agent.badge}</span>
+              <span class="text-[10px] text-slate-500 font-mono">${agent.emoji}</span>
+            </div>
+            <div class="pt-1">${svg}</div>
+            <div>
+              <h3 class="text-base font-extrabold text-white">${agent.name}</h3>
+              <div class="text-[11px] text-amber-300 font-medium">${agent.role}</div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed text-left bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
+              ${agent.shortBio}
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-4 text-[11px]">
+            <button onclick="openDemoModal('${agent.id}')" class="bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold py-2 rounded-xl transition">
+              👁️ ดูตัวอย่างงาน
+            </button>
+            <button onclick="selectAndJump('${agent.id}')" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2 rounded-xl transition">
+              ⚡ เรียกใช้งาน
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        // 2. ปุ่มเลือกในห้องทำงาน (Workspace)
+        const btn = document.createElement("button");
+        const isActive = selectedAgent.id === agent.id;
+        btn.className = `w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 ${
+          isActive
+            ? "bg-amber-400/15 border-amber-400 text-white"
+            : "bg-slate-950/70 border-slate-800 hover:border-slate-700 text-slate-300"
+        }`;
+        btn.onclick = () => selectAgent(agent.id);
+        btn.innerHTML = `
+          <span class="text-2xl">${agent.emoji}</span>
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-xs text-white flex items-center justify-between">
+              <span>${agent.name} (${agent.thaiName})</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full ${agent.badgeColor}">${agent.badge}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 truncate">${agent.role}</div>
+          </div>
+        `;
+        selector.appendChild(btn);
       });
-      btnEl.classList.remove("border-slate-800", "bg-slate-950");
-      if (agentKey === "mr_genius") {
-        btnEl.classList.add("border-amber-400", "bg-amber-500/10");
-      } else {
-        btnEl.classList.add("border-emerald-500", "bg-emerald-500/10");
-      }
-      updateUI();
     }
 
-    function fillSample() {
-      document.getElementById("promptInput").value = SAMPLE_PROMPTS[state.selectedAgent] || "";
+    function selectAgent(id) {
+      selectedAgent = SLOTH_AGENTS.find(a => a.id === id) || SLOTH_AGENTS[0];
+      document.getElementById("activeAgentHeader").textContent =
+        `กำลังคุยกับ: ${selectedAgent.emoji} ${selectedAgent.name} — ${selectedAgent.role}`;
+      renderAllSloths();
     }
 
-    async function runAgent() {
-      const key = document.getElementById("apiKey").value.trim();
-      const prompt = document.getElementById("promptInput").value.trim();
-      const out = document.getElementById("outputBox");
-      const btn = document.getElementById("runBtn");
-      const cfg = AGENT_CONFIG[state.selectedAgent];
+    function selectAndJump(id) {
+      selectAgent(id);
+      fillSamplePrompt();
+      document.getElementById("workspace").scrollIntoView({ behavior: "smooth" });
+    }
 
-      if (cfg.isGenius) {
-        if (state.usedGeniusQuota >= state.maxGeniusQuota) {
-          alert("โควตาเรียกใช้หัวหน้า Mr. Genius เต็มแล้ว กรุณาอัปเกรดแพ็กเกจเพื่อเพิ่มโควตาหัวหน้าครับ");
-          document.getElementById("pricingSection").scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-      } else {
-        if (state.usedQuota >= state.maxQuota) {
-          alert("โควตาทีมผู้เชี่ยวชาญเต็มแล้ว กรุณาเลือกอัปเกรดแพ็กเกจด้านล่างครับ");
-          document.getElementById("pricingSection").scrollIntoView({ behavior: "smooth" });
-          return;
-        }
+    function fillSamplePrompt() {
+      document.getElementById("taskPrompt").value = selectedAgent.samplePrompt;
+    }
+
+    // Modal ดูตัวอย่างผลงานจริงของแต่ละตัว
+    function openDemoModal(id) {
+      const ag = SLOTH_AGENTS.find(a => a.id === id);
+      if (!ag) return;
+      document.getElementById("demoModalAvatar").innerHTML = makeSlothSVG(ag.bgColor, ag.emoji, ag.hatColor);
+      document.getElementById("demoModalTitle").textContent = `${ag.name} (${ag.thaiName})`;
+      document.getElementById("demoModalRole").textContent = ag.role;
+      document.getElementById("demoModalPrompt").textContent = ag.samplePrompt;
+      document.getElementById("demoModalOutput").textContent = ag.sampleOutput;
+      document.getElementById("demoUseBtn").onclick = () => {
+        closeDemoModal();
+        selectAndJump(ag.id);
+      };
+      document.getElementById("demoModal").classList.remove("hidden");
+    }
+
+    function closeDemoModal() {
+      document.getElementById("demoModal").classList.add("hidden");
+    }
+
+    // บันทึก API Key ในเบราว์เซอร์สำหรับทดสอบสด
+    function saveApiKey() {
+      const val = document.getElementById("apiKeyInput").value.trim();
+      if (!val) return alert("กรุณาวาง Gemini API Key ก่อนครับ");
+      localStorage.setItem("gemini_api_key", val);
+      alert("บันทึก API Key เรียบร้อย! พร้อมสั่งงานสลอธทั้ง 10 ตัวสดๆ ได้เลยครับ");
+    }
+
+    // รันคำสั่งงาน AI (ถ้ามี Key รันสดผ่าน Gemini API / ถ้าไม่มี Key แสดงผลลัพธ์จำลองอัจฉริยะ)
+    async function runAgentTask() {
+      const prompt = document.getElementById("taskPrompt").value.trim();
+      if (!prompt) return alert("กรุณาพิมพ์คำสั่งงาน หรือกด '✨ ใส่ตัวอย่างคำสั่งของตัวนี้' ก่อนครับ");
+
+      if (selectedAgent.isGenius && quotas.genius <= 0) {
+        return alert("โควตา Mr. Genius หมดแล้วครับ กรุณาอัปเกรดแพ็กเกจด้านล่างเพื่อใช้งานต่อ");
+      }
+      if (!selectedAgent.isGenius && quotas.team <= 0) {
+        return alert("โควตาทีมสลอธผู้เชี่ยวชาญหมดแล้วครับ กรุณาอัปเกรดแพ็กเกจด้านล่าง");
       }
 
-      if (!key) {
-        alert("กรุณาวาง Gemini API Key ในช่องด้านบนก่อนกดสั่งงานครับ");
-        document.getElementById("apiKey").focus();
-        return;
-      }
+      const resultBox = document.getElementById("resultBox");
+      const runBtn = document.getElementById("runBtn");
+      runBtn.disabled = true;
+      resultBox.textContent = `${selectedAgent.emoji} ${selectedAgent.name} กำลังวิเคราะห์และจัดทำผลงานให้คุณ...`;
 
-      if (!prompt) {
-        alert("กรุณาพิมพ์คำสั่งงานก่อนครับ");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "กำลังประมวลผล...";
-      out.textContent = cfg.isGenius
-        ? "Mr. Genius (โมเดลเรือธงต้นทุนสูงสุด) กำลังวิเคราะห์เชิงลึกให้คุณ..."
-        : "ทีมผู้เชี่ยวชาญกำลังประมวลผลให้คุณ...";
+      const apiKey = localStorage.getItem("gemini_api_key") || document.getElementById("apiKeyInput").value.trim();
 
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent?key=${encodeURIComponent(key)}`;
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: cfg.prompt }] },
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { maxOutputTokens: cfg.maxTokens, temperature: 0.3 }
-          })
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          out.textContent = "เกิดข้อผิดพลาด: " + (data.error?.message || "ตรวจสอบ API Key อีกครั้ง");
+        if (apiKey) {
+          const sysPrompt = `คุณคือ ${selectedAgent.name} (${selectedAgent.role}) ในบริษัท AI Agent Hub บุคลิกเป็นสลอธผู้เชี่ยวชาญที่สุภาพ ฉลาด ตอบเป็นภาษาไทยแบบมืออาชีพและนำไปใช้ทำเงินได้จริง`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${selectedAgent.model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${sysPrompt}\n\nคำสั่งลูกค้า: ${prompt}` }] }]
+            })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error.message);
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่ได้รับข้อความตอบกลับ";
+          resultBox.textContent = reply;
         } else {
-          const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่ได้รับข้อความตอบกลับ";
-          out.textContent = text;
-          if (cfg.isGenius) {
-            state.usedGeniusQuota += 1;
-          } else {
-            state.usedQuota += 1;
-          }
-          updateUI();
+          await new Promise(r => setTimeout(r, 700));
+          resultBox.textContent =
+            `${selectedAgent.sampleOutput}\n\n-----------------------------------\n💡 หมายเหตุ: นี่คือโหมดแสดงตัวอย่างอัตโนมัติ (หากวาง Gemini API Key ด้านบน ระบบจะวิเคราะห์คำสั่งเฉพาะของคุณสดๆ ทันที)`;
         }
+
+        if (selectedAgent.isGenius) quotas.genius -= 1;
+        else quotas.team -= 1;
+        localStorage.setItem("sloth_quotas", JSON.stringify(quotas));
+        updateQuotaBadges();
       } catch (err) {
-        out.textContent = "ไม่สามารถเชื่อมต่อระบบ AI ได้: " + err.message;
+        resultBox.textContent = "เกิดข้อผิดพลาด: " + err.message;
       } finally {
-        btn.disabled = false;
-        btn.textContent = "สั่งงานพนักงาน AI ทันที";
+        runBtn.disabled = false;
       }
     }
 
     function copyResult() {
-      const text = document.getElementById("outputBox").textContent;
-      navigator.clipboard.writeText(text);
-      alert("คัดลอกผลลัพธ์เรียบร้อยแล้ว");
+      navigator.clipboard.writeText(document.getElementById("resultBox").textContent);
+      alert("คัดลอกผลลัพธ์เรียบร้อยแล้ว!");
     }
 
-    function openCheckout(code, price, quota, geniusQuota) {
-      pendingCheckout = { code, price, quota, geniusQuota };
-      document.getElementById("selectedPlanName").textContent = `แพ็กเกจ: ${code.toUpperCase()} (${quota} งาน + Mr. Genius ${geniusQuota} ครั้ง)`;
-      document.getElementById("selectedPlanPrice").textContent = `$${price}`;
-      document.getElementById("checkoutModal").classList.remove("hidden");
-    }
-
-    function closeCheckout() {
-      document.getElementById("checkoutModal").classList.add("hidden");
-    }
-
-    function togglePayDetails() {
-      const method = document.getElementById("payMethod").value;
-      document.getElementById("usdtBox").classList.toggle("hidden", method !== "usdt");
-      document.getElementById("fiatBox").classList.toggle("hidden", method !== "fiat_qr");
-    }
-
-    function confirmPayment() {
-      const tx = document.getElementById("txInput").value.trim();
-      if (!tx) return alert("กรุณากรอกเลข TxID หรือเลขอ้างอิงสลิปการโอนก่อนครับ");
-
-      state.plan = `$${pendingCheckout.price}/เดือน`;
-      state.maxQuota = pendingCheckout.quota;
-      state.usedQuota = 0;
-      state.maxGeniusQuota = pendingCheckout.geniusQuota;
-      state.usedGeniusQuota = 0;
-      updateUI();
-
-      closeCheckout();
-      alert(`บันทึกหลักฐาน (${tx}) เรียบร้อย! เปิดใช้งานโควตา ${pendingCheckout.quota} งาน และ Mr. Genius ${pendingCheckout.geniusQuota} ครั้งแล้ว`);
-    }
-
-    function initReferral() {
-      const params = new URLSearchParams(window.location.search);
-      const refFromUrl = params.get("ref");
-      if (refFromUrl) {
-        document.getElementById("refCodeInput").value = refFromUrl;
-      }
-      const baseUrl = window.location.origin + window.location.pathname;
-      document.getElementById("refLinkBox").value = `${baseUrl}?ref=PARTNER01`;
-    }
-
-    function copyRefLink() {
-      const link = document.getElementById("refLinkBox").value;
+    // ระบบพาร์ทเนอร์รับ 10%
+    function copyPartnerLink() {
+      const code = document.getElementById("myRefCode").value.trim() || "partner10";
+      const link = `${location.origin}${location.pathname}?ref=${encodeURIComponent(code)}`;
       navigator.clipboard.writeText(link);
-      alert("คัดลอกลิงก์แนะนำพาร์ทเนอร์เรียบร้อยแล้ว!");
+      alert(`คัดลอกลิงก์พาร์ทเนอร์เรียบร้อย:\n${link}\n\nแชร์ให้เพื่อนสมัคร รับค่าคอม 10% ทันที!`);
     }
 
-    updateUI();
-    initReferral();
+    // หน้าต่างชำระเงินจริง -> บันทึกเข้า Supabase ตาราง transactions ให้แอดมินกดอนุมัติ
+    function openPayModal(amount, title) {
+      currentPayAmount = amount;
+      document.getElementById("payModalTitle").textContent = `ชำระเงิน: ${title}`;
+      const urlRef = new URLSearchParams(location.search).get("ref");
+      if (urlRef) document.getElementById("payRefBy").value = urlRef;
+      document.getElementById("payModal").classList.remove("hidden");
+    }
+
+    function closePayModal() {
+      document.getElementById("payModal").classList.add("hidden");
+    }
+
+    async function submitPayment() {
+      const email = document.getElementById("payEmail").value.trim();
+      const channel = document.getElementById("payChannel").value;
+      const txRef = document.getElementById("payTxRef").value.trim();
+      const refBy = document.getElementById("payRefBy").value.trim();
+      const statusEl = document.getElementById("payStatus");
+
+      if (!email || !txRef) return alert("กรุณากรอกอีเมลและเลขที่อ้างอิงการโอนเงิน (TxID/สลิป) ให้ครบครับ");
+
+      const comm = refBy ? Number((currentPayAmount * 0.1).toFixed(2)) : 0;
+
+      if (sb) {
+        statusEl.textContent = "กำลังส่งข้อมูลบิลเข้าสู่ระบบแอดมิน...";
+        const { error } = await sb.from("transactions").insert([{
+          user_id: email,
+          amount_usd: currentPayAmount,
+          channel: channel,
+          tx_ref: txRef,
+          referred_by: refBy || null,
+          commission_usd: comm,
+          status: "pending"
+        }]);
+        if (error) {
+          statusEl.textContent = "ส่งข้อมูลไม่สำเร็จ: " + error.message;
+          return;
+        }
+      }
+
+      statusEl.textContent = "✅ บันทึกการแจ้งโอนเรียบร้อยแล้ว! แอดมินและ Mr. San กำลังตรวจสอบเพื่อเปิดโควตาให้คุณทันที";
+    }
+
+    // เริ่มต้นระบบ
+    const savedKey = localStorage.getItem("gemini_api_key");
+    if (savedKey) document.getElementById("apiKeyInput").value = savedKey;
+    updateQuotaBadges();
+    renderAllSloths();
   </script>
 </body>
 </html>
